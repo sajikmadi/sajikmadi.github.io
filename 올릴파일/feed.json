@@ -1,6 +1,10 @@
 {
  "videos": [
   {
+   "id": "0lb3hmR-zFc",
+   "title": "왜 나만 예민할까? 예민한 성격이 아니라 예민해질 수밖에 없는 몸"
+  },
+  {
    "id": "r0P8XFozh5s",
    "title": "참은 화는 어디로 갈까? 가슴 답답·속 얹힘, 화병(火病)이 몸에 남기는 흔적 | 자율신경 이상 신호"
   },
@@ -19,13 +23,16 @@
   {
    "id": "EwNJCv9xM1s",
    "title": "손가락은 주사 놓다가, 팔은 주짓수 하다가… 원장님 셀프 치료 브이로그"
-  },
-  {
-   "id": "WCBd5fg2ZrE",
-   "title": "거북목 방치하면 자율신경실조증? 원인과 등과 목 푸는 1분 루틴 경추 흉추 신전운동"
   }
  ],
  "blog": [
+  {
+   "title": "부산 자율신경 이상 신호 SoDDA 주사치료 왜 나만 예민할까? 예민해질 수밖에 없는 몸, 숨 쉬는 근육부터 살펴보세요 동래구 사직동 사직마디의원",
+   "link": "https://blog.naver.com/sajik_madi/224503609503",
+   "date": "2026.12.04",
+   "summary": "누가 \"잠깐 얘기 좀 해\" 하는 순간, 가슴이 탁 막히고 괜히 불안해지는 분들이 있습니다. 옆 사람은 \"어, 왜?\" 하고 가볍게 넘기는데, 나만 심장이 쿵 내려앉…",
+   "image": "https://blogthumb.pstatic.net/MjAyNjEyMDRfMjYw/MDAxNzk2MzQ0NTkxOTU0.rW1oypT2bUkkjiVnsiFhf2CRUrvpUuJzd2hOlXgpfrcg.hrcUbCC1QFc4fslicDR3gH639LiCWVpCQsvq9eh45NQg.GIF/%BA%ED%B7%CE%B1%D7_GIF4_%BC%D2%B5%FB%C4%A1%B7%E1%B7%CE_%C7%AE%B1%E2.gif?type=w2"
+  },
   {
    "title": "부산 자율신경 이상 신호, 참은 화는 어디로 갈까? 화병(火病) 가슴 답답함 호흡근을 들여다봐야 하는 이유 동래구 사직동 사직마디의원",
    "link": "https://blog.naver.com/sajik_madi/224500748279",
@@ -60,13 +67,6 @@
    "date": "2026.11.05",
    "summary": "안녕하세요 사직마디의원 원장 서정현입니다. 위내시경도 심장 검사도 받았는데 결과는 모두 정상입니다. 그런데 머리는 멍하고, 가슴은 두근거리고, 밥을 먹으면 명치가…",
    "image": "https://blogthumb.pstatic.net/MjAyNjExMDVfMTcz/MDAxNzkzODYxODMzNzE2.6ZYQMAFc_4KpbGfnagC-gMFJTOZqpxHosgngIL2O1Hcg.d9B9mjjfjwjNSNxcbAJeQTJQocCBezKzwsLMJ3mUenog.JPEG/%BA%ED%B7%CE%B1%D7_%B4%EB%C7%A5%BB%E7%C1%F8_1_%BE%EE%B6%B2%C4%A1%B7%E1.jpg?type=w2"
-  },
-  {
-   "title": "[사직마디의원] 예약·주차·홈페이지 바로가기",
-   "link": "https://blog.naver.com/sajik_madi/224464130342",
-   "date": "2026.11.04",
-   "summary": "네이버 예약 주차안내 사직마디 홈페이지 유튜브 인스타그램",
-   "image": "https://blogthumb.pstatic.net/MjAyNjExMDRfMTkw/MDAxNzkzNzIxNjI2MDgz.a8rAawTi7R48q6mxOuP8xqfUJC4ZsGn-fy832lV-MBgg.qRpuBzPgUx_Lz1A6CpwqN02FSvu1THWvmTrc-1HTauMg.PNG/%B0%F8%C1%F6_%B9%D9%B7%CE%B0%A1%B1%E2_%B4%EB%C7%A5%C0%CC%B9%CC%C1%F6.png?type=w2"
   }
  ],
  "instagram": []
