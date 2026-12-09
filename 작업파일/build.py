@@ -23,6 +23,14 @@ for k in "AB":
     s = s.replace(f"{{{{Q3{k}}}}}", b64(here / f"img/q3_{k.lower()}.png", "WEBP", (566, 632), quality=85))
 s = s.replace("{{SYMIMG}}", b64(here / "img/symptoms.png", "WEBP", (1300, 1500), quality=82))
 s = s.replace("{{FEED}}", (here / "feed.json").read_text(encoding="utf-8"))
+# 영상·블로그 목록을 글로 미리 넣어 둔다(검색엔진·AI는 스크립트를 안 돌릴 수 있음) — 화면에선 스크립트가 같은 모양으로 다시 그림
+import html as _h
+_f = json.loads((here / "feed.json").read_text(encoding="utf-8")); _e = lambda x: _h.escape(str(x))
+s = s.replace('<div class="yt-list" id="yt-list"></div>', '<div class="yt-list" id="yt-list">' + "".join(
+    f'<button class="yt-item" data-id="{_e(v["id"])}"><img src="https://i.ytimg.com/vi/{_e(v["id"])}/hqdefault.jpg" alt="" loading="lazy"><span>{_e(v["title"])}</span></button>' for v in _f["videos"]) + '</div>', 1)
+s = s.replace('<div class="posts" id="posts"></div>', '<div class="posts" id="posts">' + "".join(
+    f'<a class="post" href="{_e(p["link"])}" target="_blank" rel="noopener"><img class="th" src="{_e(p["image"])}" referrerpolicy="no-referrer" alt="" loading="lazy"><div class="bd"><time>{_e(p["date"])}</time><h3>{_e(p["title"])}</h3><p>{_e(p["summary"])}</p></div></a>' for p in _f["blog"][:3]) + '</div>', 1)
+assert s.count('class="yt-item"') >= len(_f["videos"])
 # 구조화 데이터(스키마): 치료방법 카드·자주 묻는 질문을 화면 글에서 그대로 뽑아 넣는다 — 화면을 고치면 스키마도 같이 바뀜
 import re, html as H
 txt = lambda x: H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x))).strip()
@@ -76,13 +84,15 @@ def md(page):
     m = re.sub(r"<(script|style|svg|template)[^>]*>.*?</\1>|<img[^>]*>|<br[^>]*>", " ", m, flags=re.S)
     m = re.sub(r"<(small|em|span|i|b|div)\b", r" <\1", m)
     m = re.sub(r"</h4>", "\n", m).replace("</span>", " </span>")  # 붙어 있던 작은 글씨·번호 앞에 띄어쓰기
+    m = re.sub(r"(<li>\s*<b>[^<]*)</b>", r"\1</b>: ", m)  # 굵은 항목명 뒤 내용이 붙지 않게
+    m = m.replace("</em>", "</em> ")
     m = re.sub(r"<h1[^>]*>(.*?)</h1>", lambda g: f"\n\n# {txt(g[1])}\n", m, flags=re.S)
     m = re.sub(r"<h2[^>]*>(.*?)</h2>", lambda g: f"\n\n## {txt(g[1])}\n", m, flags=re.S)
     m = re.sub(r"<h3[^>]*>(.*?)</h3>", lambda g: f"\n\n### {txt(g[1])}\n", m, flags=re.S)
     m = re.sub(r"<summary[^>]*>(.*?)</summary>", lambda g: f"\n\n**{txt(g[1])}**\n", m, flags=re.S)
     m = re.sub(r"<tr[^>]*>(.*?)</tr>", lambda g: "\n- " + ": ".join(txt(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", g[1], re.S)), m, flags=re.S)
     m = re.sub(r"<li[^>]*>", "\n- ", m)
-    m = re.sub(r"</(p|div|li|ul|table|section|details|a)>", "\n", m)
+    m = re.sub(r"</(p|div|li|ul|table|section|details|a|button)>", "\n", m)
     m = H.unescape(re.sub(r"<[^>]+>", "", m))
     lines = [re.sub(r"[ \t]+", " ", l).strip().replace("( ", "(").replace(" )", ")") for l in m.splitlines()]
     out = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
