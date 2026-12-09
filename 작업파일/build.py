@@ -21,6 +21,15 @@ for i in range(1, 8):
     s = s.replace(f"{{{{WHO{i}}}}}", b64(here / f"img/who{i}.png", "WEBP", (160, 160), quality=85))
 s = s.replace("{{SYMIMG}}", b64(here / "img/symptoms.png", "WEBP", (1300, 1500), quality=82))
 s = s.replace("{{FEED}}", (here / "feed.json").read_text(encoding="utf-8"))
+# 구조화 데이터(스키마): 치료방법 카드·자주 묻는 질문을 화면 글에서 그대로 뽑아 넣는다 — 화면을 고치면 스키마도 같이 바뀜
+import re, html as H
+txt = lambda x: H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x))).strip()
+svc = re.findall(r'<div class="tr">.*?<h3>(.*?)</h3></div><p>(.*?)</p>', s, re.S)
+s = s.replace("{{SVC}}", ",".join(json.dumps({"@type": "MedicalTherapy", "name": txt(n), "description": txt(d)}, ensure_ascii=False) for n, d in svc))
+hfaq = re.findall(r'<summary><span class="q">Q\d+</span>(.*?)</summary><div class="a">(.*?)</div></details>', s, re.S)
+s = s.replace("{{HOMEFAQ}}", ",".join(json.dumps({"@type": "Question", "name": txt(q), "acceptedAnswer": {"@type": "Answer", "text": txt(a)}}, ensure_ascii=False) for q, a in hfaq))
+assert len(svc) >= 7 and len(hfaq) >= 5, (len(svc), len(hfaq))
+json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S).group(1))  # 문법 확인
 out = here.parent / "올릴파일"
 out.mkdir(exist_ok=True)
 (out / "index.html").write_text(s, encoding="utf-8")
@@ -54,6 +63,47 @@ assert "{{" not in a, re.findall(r"\{\{\w+\}\}", a)
 json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', a, re.S).group(1))  # 구조화 데이터 문법 확인
 (out / "autonomic").mkdir(exist_ok=True)
 (out / "autonomic" / "index.html").write_text(a, encoding="utf-8")
+
+# llms.txt: AI가 그림 데이터 없이 글만 읽어가도록 두 페이지 본문을 마크다운 글로 옮긴다 (사람 화면은 그대로)
+def md(page):
+    m = re.search(r"<main.*?</main>", page, re.S).group(0)
+    m = re.sub(r"<(script|style|svg|template)[^>]*>.*?</\1>|<img[^>]*>|<br[^>]*>", " ", m, flags=re.S)
+    m = re.sub(r"<(small|em|span|i|b|div)\b", r" <\1", m)
+    m = re.sub(r"</h4>", "\n", m).replace("</span>", " </span>")  # 붙어 있던 작은 글씨·번호 앞에 띄어쓰기
+    m = re.sub(r"<h1[^>]*>(.*?)</h1>", lambda g: f"\n\n# {txt(g[1])}\n", m, flags=re.S)
+    m = re.sub(r"<h2[^>]*>(.*?)</h2>", lambda g: f"\n\n## {txt(g[1])}\n", m, flags=re.S)
+    m = re.sub(r"<h3[^>]*>(.*?)</h3>", lambda g: f"\n\n### {txt(g[1])}\n", m, flags=re.S)
+    m = re.sub(r"<summary[^>]*>(.*?)</summary>", lambda g: f"\n\n**{txt(g[1])}**\n", m, flags=re.S)
+    m = re.sub(r"<tr[^>]*>(.*?)</tr>", lambda g: "\n- " + ": ".join(txt(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", g[1], re.S)), m, flags=re.S)
+    m = re.sub(r"<li[^>]*>", "\n- ", m)
+    m = re.sub(r"</(p|div|li|ul|table|section|details|a)>", "\n", m)
+    m = H.unescape(re.sub(r"<[^>]+>", "", m))
+    lines = [re.sub(r"[ \t]+", " ", l).strip().replace("( ", "(").replace(" )", ")") for l in m.splitlines()]
+    out = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    return re.sub(r"(?m)^- *$\n?", "", out)
+llms = f"""# 사직마디의원 (부산 동래구 사직동)
+
+> 부산 동래구 사직사거리의 비수술 통증·자율신경 치료 의원입니다. 목·어깨·허리·무릎 통증과 신경통증, 어지럼·두통·가슴 두근거림·소화불량·불면 같은 자율신경실조증 증상을 원인부터 찾아 치료합니다. 스네피(SNEPI)·소따(SoDDA) 주사치료는 스테로이드 없이 포도당과 생리식염수만 사용합니다.
+
+- 주소: 부산광역시 동래구 사직북로 25-1 늘편한메디컬센터 4층 (사직사거리 금새약국 건물 4층)
+- 전화: 051-503-0203
+- 네이버 예약: https://m.site.naver.com/1oOQB
+- 홈페이지: https://sajikmadi.com/
+- 자율신경실조증 치료 안내: https://sajikmadi.com/autonomic/
+- 네이버 블로그: https://blog.naver.com/sajik_madi
+- 유튜브: https://www.youtube.com/channel/UC1x_DSHicJ_eYJ0CmsiFw2A
+
+---
+# 홈페이지 본문 (https://sajikmadi.com/)
+
+{md(s)}
+
+---
+# 자율신경실조증 치료 페이지 본문 (https://sajikmadi.com/autonomic/)
+
+{md(a)}
+"""
+(out / "llms.txt").write_text(llms, encoding="utf-8")
 
 # 올릴 때마다 사이트맵 수정 날짜를 오늘로 — 검색로봇이 바뀐 걸 알게
 (out / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
