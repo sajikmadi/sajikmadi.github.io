@@ -47,13 +47,15 @@ faq = [
  ("자율신경 검사는 어떻게 하나요?", "옴니핏 뇌파·맥파 검사로 스트레스와 자율신경 균형 상태를 확인합니다. 앉아서 센서를 착용하고 진행하는 간단한 검사이며, 비용은 45,000원입니다."),
  ("스네피(SNEPI) 주사에 스테로이드가 들어가나요?", "아닙니다. 스네피 주사치료는 스테로이드 없이 포도당과 생리식염수만 사용합니다."),
  ("소따(SoDDA) 주사치료는 어떤 경우에 받나요?", "스트레스와 감정으로 가슴·배의 호흡근이 굳어 가슴 답답함, 화병, 속 더부룩함이 이어질 때 스네피 치료와 함께 진행합니다. 진찰 후 필요한 경우에 설명드리고 진행합니다."),
- ("치료는 몇 번 받아야 하나요?", "증상이 생긴 기간과 상태에 따라 다릅니다. 진찰과 검사 후 치료 계획과 예상 횟수를 설명드립니다."),
+ ("치료는 몇 번 받아야 하나요?", '<p>증상이 생긴 기간과 상태에 따라 다릅니다. 보통 <b>집중치료 기간과 유지 기간으로 나누어, 3개월 동안 약 16회</b> 치료합니다. 진찰과 검사 후 치료 계획과 예상 횟수를 설명드립니다.</p>'
+  '<table class="tsch"><tr><th colspan="2">1단계 집중치료 기간 (필수)</th><th colspan="2">2단계 유지 기간 (권장)</th></tr><tr><td>1~2주<b>주 3회 (6회)</b></td><td>3~4주<b>주 2회 (4회)</b></td><td>5~8주<b>주 1회 (4회)</b></td><td>9~12주<b>격주 1회 (2회)</b></td></tr></table>'
+  '<p class="tnote">※ 굳어진 몸은 원래 상태로 돌아가려는 성질이 강하기 때문에, 치료 효과가 나는 1~3개월 기간 안에 치료를 꾸준히 받는 것이 중요합니다.</p>'),
  ("예약 없이 방문해도 되나요?", "예약 우선제로 운영하고 있어 네이버 예약이나 전화(051-503-0203)로 예약하시면 기다리지 않고 진료받으실 수 있습니다."),
 ]
 faq_html = "\n".join(f'   <details{" open" if i == 0 else ""}><summary><span class="q">Q{i+1}</span>{q}</summary><div class="a">{a}</div></details>' for i, (q, a) in enumerate(faq))
-faq_ld = ",".join(json.dumps({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}, ensure_ascii=False) for q, a in faq)
+faq_ld = ",".join(json.dumps({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(re.sub(r"<[^>]+>", " ", a).split())}}, ensure_ascii=False) for q, a in faq)
 header = cut("<header>", "</header>").replace('href="#top"', 'href="/"')
-header = re.sub(r'<a href="#(\w+)">', r'<a href="/#\1">', header).replace('href="/#snepi"', 'href="/autonomic/"')
+header = re.sub(r'<a href="#([\w-]+)">', r'<a href="/#\1">', header).replace('href="/#snepi"', 'href="/autonomic/"')
 sym = re.search(r'<div class="sn-sym">(.*?)\n  </div>', s, re.S).group(1).strip("\n")
 vids = re.search(r'<div class="sn-vids">(.*?)\n  </div>', s, re.S).group(1).strip("\n")
 a = (here / "autonomic.html").read_text(encoding="utf-8")

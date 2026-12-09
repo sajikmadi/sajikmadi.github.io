@@ -126,7 +126,7 @@ nav a:hover{color:var(--or)}
 /* symptoms */
 .symp{background:#EDF5DE}
 .sym-img{display:block;width:100%;max-width:980px;margin:36px auto 0}
-.symp .sym-grid{display:none}
+.symp .sym-grid{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mbr{display:none}
 .sym-grid{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .sym{background:#fff;border-radius:20px;padding:22px 22px 18px}
@@ -505,16 +505,17 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
  <div class="wrap">
   <span class="eyebrow">SYMPTOMS</span>
   <h2>이런 증상을 <b>치료합니다</b></h2>
-  <img class="sym-img" src="{{SYMIMG}}" alt="사직마디의원이 치료하는 증상 — 머리, 목·허리, 어깨, 등, 가슴, 자율신경계, 고관절·엉덩이, 무릎, 손·발">
+  <img class="sym-img" src="{{SYMIMG}}" alt="사직마디의원이 치료하는 증상을 몸 부위별로 정리한 그림 (자세한 목록은 아래 글로 제공)">
   <div class="sym-grid">
-   <div class="sym"><h3>머리</h3><ul><li>두통</li><li>어지럼증</li><li>지끈거림, 멍함</li></ul></div>
-   <div class="sym"><h3>목·허리</h3><ul><li>일자목, 거북목</li><li>목·허리 디스크, 협착증</li><li>급성 요추 염좌(허리 삐끗)</li></ul></div>
-   <div class="sym"><h3>어깨</h3><ul><li>석회성 건염, 회전근개 파열</li><li>오십견</li><li>찌르는 듯한 통증</li></ul></div>
-   <div class="sym"><h3>등·가슴</h3><ul><li>결림, 담 걸림</li><li>화끈거림</li><li>조이는 느낌, 답답함</li></ul></div>
-   <div class="sym hl"><h3>자율신경계</h3><ul><li>소화불량, 역류성 식도염</li><li>기침·가래, 재발성 방광염</li><li>생리통, 대상포진 통증</li></ul></div>
-   <div class="sym"><h3>고관절·엉덩이</h3><ul><li>움직일 때 아픈 통증</li></ul></div>
-   <div class="sym"><h3>무릎</h3><ul><li>무릎 힘줄염</li><li>무릎 관절염</li><li>쑤시는 통증</li></ul></div>
-   <div class="sym"><h3>손·발</h3><ul><li>테니스·골프엘보, 방아쇠 수지</li><li>족저근막염</li><li>손발 시림·저림</li></ul></div>
+   <div class="sym"><h3>머리</h3><ul><li>두통</li><li>어지럼증</li><li>지끈거림</li><li>멍함</li></ul></div>
+   <div class="sym"><h3>목·허리</h3><ul><li>일자목, 거북목</li><li>목·허리 디스크</li><li>목·허리 협착증</li><li>뻐근하고 우리한 통증</li><li>급성 요추 염좌(허리 삐끗)</li></ul></div>
+   <div class="sym"><h3>어깨</h3><ul><li>석회성 건염</li><li>회전근 파열</li><li>오십견</li><li>찌르는 듯한 통증</li><li>뻐근함</li></ul></div>
+   <div class="sym"><h3>등</h3><ul><li>결림, 뻐근함</li><li>화끈거림</li><li>담 걸림</li></ul></div>
+   <div class="sym"><h3>가슴</h3><ul><li>조이는 느낌</li><li>답답함, 호흡곤란</li></ul></div>
+   <div class="sym hl"><h3>자율신경계</h3><ul><li>소화불량</li><li>기침, 가래</li><li>생리통</li><li>역류성 식도염</li><li>재발성 방광염</li><li>대상포진 통증</li></ul></div>
+   <div class="sym"><h3>고관절·엉덩이</h3><ul><li>동작성 통증</li></ul></div>
+   <div class="sym"><h3>무릎</h3><ul><li>무릎 힘줄염(슬개건염, 거위발건염 등)</li><li>무릎 관절염</li><li>쑤시는 통증</li></ul></div>
+   <div class="sym"><h3>손·발</h3><ul><li>테니스엘보, 골프엘보</li><li>방아쇠 수지</li><li>족저근막염</li><li>손발 시림/저림</li><li>손가락 통증(관절염 등)</li></ul></div>
   </div>
  </div>
 </section>
