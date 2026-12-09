@@ -37,7 +37,7 @@
   {"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Saturday"],"opens":"09:00","closes":"13:00"}],
  "medicalSpecialty":"Musculoskeletal","isAcceptingNewPatients":true,
  "knowsAbout":["자율신경실조증","스네피(SNEPI) 주사치료","소따(SoDDA) 주사치료","비수술 통증치료","초음파유도 주사치료","화병","어지럼증","두통","거북목","목 디스크","허리 디스크","오십견"],
- "availableService":[{"@type": "MedicalTherapy", "name": "근육신경회복주사", "description": "스테로이드 대신 인체에 무해한 포도당(5% 미만)을 사용해, 통증의 원인이 되는 근육과 신경을 치료하는 주사입니다."},{"@type": "MedicalTherapy", "name": "자율신경 스네피치료", "description": "목과 등 윗부분을 함께 치료해 두통·어지럼·소화불량·불면 같은 자율신경 증상을 살피는 치료입니다."},{"@type": "MedicalTherapy", "name": "소따(SoDDA) 치료", "description": "가슴·배의 숨 쉬는 근육(호흡근)이 굳어 잠긴 가슴을 직접 풀어, 화병·가슴 답답함처럼 감정과 함께 오는 증상을 스네피와 함께 치료합니다."},{"@type": "MedicalTherapy", "name": "도수치료", "description": "물리치료사가 손으로 척추·관절·근육·인대의 긴장을 풀어 통증을 줄이는 치료입니다."},{"@type": "MedicalTherapy", "name": "체외충격파치료", "description": "충격파로 굳은 조직에 자극을 주어 새로운 혈관 형성과 회복을 돕는 치료입니다."},{"@type": "MedicalTherapy", "name": "고주파치료", "description": "통증을 일으키는 신경에 가는 전극으로 열을 전달해 통증을 개선하는 치료입니다."},{"@type": "MedicalTherapy", "name": "옴니핏 검사 · 수액치료", "description": "뇌파·맥파 검사로 스트레스와 자율신경 상태를 확인하고, 결과에 맞춰 필요한 수액을 처방합니다."}],
+ "availableService":[{"@type": "MedicalTherapy", "name": "근육신경회복주사", "description": "스테로이드 대신 인체에 무해한 포도당(5% 미만)을 사용해, 통증의 원인이 되는 근육과 신경을 치료하는 주사입니다."},{"@type": "MedicalTherapy", "name": "자율신경 스네피치료", "description": "목과 등 윗부분을 함께 치료해 두통·어지럼·소화불량·불면 같은 자율신경 증상을 살피는 치료입니다."},{"@type": "MedicalTherapy", "name": "소따(SoDDA) 치료", "description": "가슴·배의 숨 쉬는 근육(호흡근)이 굳어 잠긴 가슴을 직접 풀어, 화병·가슴 답답함처럼 감정과 함께 오는 증상을 스네피와 함께 치료합니다."},{"@type": "MedicalTherapy", "name": "도수치료", "description": "물리치료사가 손으로 척추·관절·근육·인대의 긴장을 풀어 통증을 줄이는 치료입니다."},{"@type": "MedicalTherapy", "name": "체외충격파치료", "description": "충격파 에너지를 힘줄과 근육에 전달해 혈관 형성과 조직 재생을 돕고, 석회성 건염·족저근막염·엘보 같은 만성 힘줄 통증을 치료합니다."},{"@type": "MedicalTherapy", "name": "고주파치료", "description": "통증을 일으키는 신경에 가는 전극으로 열을 전달해 통증을 개선하는 치료입니다."},{"@type": "MedicalTherapy", "name": "옴니핏 검사 · 수액치료", "description": "뇌파·맥파 검사로 스트레스와 자율신경 상태를 확인하고, 결과에 맞춰 필요한 수액을 처방합니다."}],
  "employee":{"@type":"Physician","name":"서정현","jobTitle":"대표원장"},
  "potentialAction":{"@type":"ReserveAction","target":"https://m.site.naver.com/1oOQB"},
  "sameAs":["https://blog.naver.com/sajik_madi","https://www.instagram.com/sajik_madi","https://www.youtube.com/channel/UC1x_DSHicJ_eYJ0CmsiFw2A","https://naver.me/FQVtRtd1"]},
@@ -152,25 +152,26 @@ nav a:hover{color:var(--or)}
 .sn-txt b{color:var(--ink)}
 .sn-cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sn-cmp .col{background:#fff;border-radius:18px;padding:18px 16px;box-shadow:0 4px 14px rgba(0,0,0,.05);text-align:center}
-.sn-cmp h4{font-size:14px;color:#8A9096;margin-bottom:10px}
+.sn-cmp .lb{font-weight:700;font-size:14px;color:#8A9096;margin-bottom:10px}
 .sn-cmp .st{background:#F4F1EE;border-radius:12px;padding:10px 8px;font-size:14.5px;font-weight:700;color:var(--ink)}
 .sn-cmp .ar{color:#B9AFA4;font-size:16px;line-height:1.5}
 .sn-cmp .col.on{background:var(--gr)}
-.sn-cmp .col.on h4{color:#F6B98F}
+.sn-cmp .col.on .lb{color:#F6B98F}
 .sn-cmp .col.on .st{background:rgba(255,255,255,.12);color:#fff}
 .sn-cmp .col.on .ar{color:var(--or)}
 .sn-feat{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .sn-feat .ft{background:#fff;border:1px solid #F2DCCD;border-radius:18px;padding:20px 22px}
 .sn-feat .ic{width:40px;height:40px;border-radius:12px;background:var(--or-l);display:grid;place-items:center;margin-bottom:10px}
 .sn-feat .ic svg{width:22px;height:22px;fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sn-feat h4{font-size:17px;color:var(--gr);margin-bottom:4px}
+.sn-feat h3{font-size:17px;color:var(--gr);margin-bottom:4px}
 .sn-feat p{font-size:15px;color:var(--sub)}
 .sn-h{margin-top:56px;font-size:24px;font-weight:500;color:var(--ink)}
 .sn-h b{color:var(--gr);font-weight:800}
+h2.sn-h{line-height:1.65;letter-spacing:0}
 .sn-sym{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .sy{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
 .sy span{font-size:12.5px;font-weight:800;color:var(--or);letter-spacing:.05em}
-.sy h4{font-size:16px;color:var(--gr);margin:2px 0 4px}
+.sy h3{font-size:16px;color:var(--gr);margin:2px 0 4px}
 .sy p{font-size:14px;color:var(--sub);line-height:1.55}
 .sn-vids{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,320px));gap:16px}
 .vid{display:block;text-align:left;background:#fff;border:0;border-radius:16px;padding:8px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.05);font:inherit}
@@ -201,6 +202,7 @@ details .a p{margin:0 0 14px}
 .tsch td b{display:block;font-size:15px}
 .q3{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin-top:4px}.q3 img{width:100%;height:auto}
 @media(max-width:640px){.q3{grid-template-columns:1fr;max-width:420px}}
+.eswt{margin-top:20px}#treatments .note{margin-top:4px;font-size:14px;color:var(--sub)}#treatments .note a{color:var(--gr);font-weight:700;text-decoration:underline}
 .tsub{font-weight:700;color:var(--ink);font-size:17px;margin:20px 0 10px!important}
 .tc{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
 .tc li{background:#F4F5F2;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:15px}
@@ -356,7 +358,7 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
   .sn-h{margin-top:40px;font-size:20px}
   .sn-sym{grid-template-columns:1fr 1fr;gap:8px}
   .sy{padding:12px 13px}
-  .sy h4{font-size:14.5px}
+  .sy h3{font-size:14.5px}
   .sy p{font-size:12.5px}
   .sn-vids{grid-template-columns:1fr 1fr;gap:8px}
   .vid{padding:5px}
@@ -527,10 +529,14 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
    <div class="tr"><div class="hd2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4v1a3 3 0 0 1 2 5 3 3 0 0 1-2 5 4 4 0 0 1-8 0 3 3 0 0 1-2-5 3 3 0 0 1 2-5V7a4 4 0 0 1 4-4zM12 3v18"/></svg></div><h3>자율신경 스네피치료</h3></div><p>목과 등 윗부분을 함께 치료해 두통·어지럼·소화불량·불면 같은 자율신경 증상을 살피는 치료입니다.</p></div>
    <div class="tr"><div class="hd2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></div><h3>소따(SoDDA) 치료</h3></div><p>가슴·배의 숨 쉬는 근육(호흡근)이 굳어 잠긴 가슴을 직접 풀어, 화병·가슴 답답함처럼 감정과 함께 오는 증상을 스네피와 함께 치료합니다.</p></div>
    <div class="tr"><div class="hd2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 11V6a2 2 0 0 1 4 0v4M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2-4a2 2 0 0 1 3-2l2 2"/></svg></div><h3>도수치료</h3></div><p>물리치료사가 손으로 척추·관절·근육·인대의 긴장을 풀어 통증을 줄이는 치료입니다.</p></div>
-   <div class="tr"><div class="hd2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-6 4 12 3-9 2 3h5"/></svg></div><h3>체외충격파치료</h3></div><p>충격파로 굳은 조직에 자극을 주어 새로운 혈관 형성과 회복을 돕는 치료입니다.</p></div>
+   <div class="tr"><div class="hd2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-6 4 12 3-9 2 3h5"/></svg></div><h3>체외충격파치료</h3></div><p>충격파 에너지를 힘줄과 근육에 전달해 혈관 형성과 조직 재생을 돕고, 석회성 건염·족저근막염·엘보 같은 만성 힘줄 통증을 치료합니다.</p></div>
    <div class="tr"><div class="hd2"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><h3>고주파치료</h3></div><p>통증을 일으키는 신경에 가는 전극으로 열을 전달해 통증을 개선하는 치료입니다.</p></div>
    <div class="tr"><div class="hd2"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M6 11l2-3 2 4 2-5 2 4h4"/></svg></div><h3>옴니핏 검사 · 수액치료</h3></div><p>뇌파·맥파 검사로 스트레스와 자율신경 상태를 확인하고, 결과에 맞춰 필요한 수액을 처방합니다.</p></div>
   </div>
+  <h3 class="sn-h" id="eswt">체외충격파치료, <b>자세히 알아보기</b></h3>
+  <p class="lead">체외충격파(ESWT)는 몸 밖에서 강한 음파 에너지(충격파)를 통증 부위의 힘줄과 근육에 전달하는 비수술 치료입니다. 마취나 절개 없이, 회복이 더딘 만성 힘줄 통증의 회복을 돕습니다.</p>
+  <ul class="tp eswt"><li><b>치료 원리</b><span>충격파 자극으로 새로운 혈관이 생기고 혈류가 늘어 손상된 힘줄의 재생을 돕습니다.</span><span>예민해진 통증 신경의 신호 전달을 줄여 통증을 완화합니다.</span><span>힘줄에 쌓인 석회를 잘게 부수어 몸에 흡수되도록 돕습니다.</span></li><li><b>이런 통증에 적용합니다</b><span>어깨 석회성 건염, 회전근개 건병증</span><span>테니스엘보, 골프엘보</span><span>족저근막염, 아킬레스건염, 무릎 힘줄염</span><span>3개월 이상 계속되는 만성 힘줄·근막 통증</span></li><li><b>치료 과정</b><span>진찰과 초음파로 힘줄 상태와 통증 부위를 먼저 확인합니다.</span><span>부위와 상태에 따라 1회 2,000타 또는 4,000타로, 보통 주 1회 간격으로 여러 회 진행합니다.</span><span>원인 근육을 치료하는 근육신경회복주사와 함께 진행할 수 있습니다.</span></li><li><b>치료 전 확인해 주세요</b><span>치료 중 찌릿한 통증이 있을 수 있고, 치료 후 1~2일 뻐근하거나 붉어질 수 있습니다.</span></li></ul>
+  <p class="note">비용: 2,000타 50,000원 · 4,000타 80,000원 (비급여) — <a href="#price">진료비 안내 보기</a></p>
  </div>
 </section>
 
@@ -545,14 +551,14 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
     <p>스네피 치료는 이렇게 긴장된 척추 주변 근육을 풀어주어 <b>교감신경을 안정</b>시키고, 혈류 개선을 통해 <b>장기 본래의 기능이 회복</b>되도록 돕는 치료입니다.</p>
    </div>
    <div class="sn-cmp">
-    <div class="col"><h4>이럴 때 증상이 생겨요</h4><div class="st">척추 주변 근육이 굳음</div><div class="ar">↓</div><div class="st">교감신경 과흥분</div><div class="ar">↓</div><div class="st">장기로 가는 혈액순환 저하</div></div>
-    <div class="col on"><h4>스네피 치료</h4><div class="st">척추 주변 근육 긴장 풀기</div><div class="ar">↓</div><div class="st">교감신경 안정</div><div class="ar">↓</div><div class="st">혈류 개선 · 장기 기능 회복</div></div>
+    <div class="col"><p class="lb">이럴 때 증상이 생겨요</p><div class="st">척추 주변 근육이 굳음</div><div class="ar">↓</div><div class="st">교감신경 과흥분</div><div class="ar">↓</div><div class="st">장기로 가는 혈액순환 저하</div></div>
+    <div class="col on"><p class="lb">스네피 치료</p><div class="st">척추 주변 근육 긴장 풀기</div><div class="ar">↓</div><div class="st">교감신경 안정</div><div class="ar">↓</div><div class="st">혈류 개선 · 장기 기능 회복</div></div>
    </div>
   </div>
   <div class="sn-feat">
-   <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h4>1:1 맞춤 치료</h4><p>호소하시는 증상과 척추 압통 부위를 하나하나 대조해 치료 계획을 세웁니다.</p></div>
-   <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h4>안전한 성분</h4><p>포도당이나 생리식염수를 사용해 부담을 최소화했습니다.</p></div>
-   <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h4>다양한 적용 증상</h4><p>두경부, 심장, 폐, 소화기, 비뇨생식기 등 다양한 자율신경계 증상에 적용할 수 있습니다.</p></div>
+   <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>1:1 맞춤 치료</h3><p>호소하시는 증상과 척추 압통 부위를 하나하나 대조해 치료 계획을 세웁니다.</p></div>
+   <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h3>안전한 성분</h3><p>포도당이나 생리식염수를 사용해 부담을 최소화했습니다.</p></div>
+   <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>다양한 적용 증상</h3><p>두경부, 심장, 폐, 소화기, 비뇨생식기 등 다양한 자율신경계 증상에 적용할 수 있습니다.</p></div>
   </div>
   <p style="margin-top:22px"><a class="btn btn-gr" href="/autonomic/">부산 자율신경실조증 치료 자세히 보기 →</a></p>
   <h3 class="sn-h">스네피만으로 부족할 때, <b>소따(SoDDA) 치료</b></h3>
@@ -562,28 +568,28 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
     <p>소따 치료는 이렇게 <b>잠겨버린 호흡근을 직접 풀어</b> 주는 치료입니다. 화병·가슴 답답함·속 더부룩함처럼 <b>감정과 함께 오는 몸의 증상</b>에 스네피 치료와 함께 진행합니다.</p>
    </div>
    <div class="sn-cmp">
-    <div class="col"><h4>이럴 때 증상이 생겨요</h4><div class="st">스트레스 · 참아 온 감정</div><div class="ar">↓</div><div class="st">가슴·배 호흡근이 굳음</div><div class="ar">↓</div><div class="st">가슴 답답함 · 자율신경 자극</div></div>
-    <div class="col on"><h4>소따 치료</h4><div class="st">굳은 호흡근 직접 풀기</div><div class="ar">↓</div><div class="st">잠긴 가슴 풀어 주기</div><div class="ar">↓</div><div class="st">자율신경 악순환 끊기</div></div>
+    <div class="col"><p class="lb">이럴 때 증상이 생겨요</p><div class="st">스트레스 · 참아 온 감정</div><div class="ar">↓</div><div class="st">가슴·배 호흡근이 굳음</div><div class="ar">↓</div><div class="st">가슴 답답함 · 자율신경 자극</div></div>
+    <div class="col on"><p class="lb">소따 치료</p><div class="st">굳은 호흡근 직접 풀기</div><div class="ar">↓</div><div class="st">잠긴 가슴 풀어 주기</div><div class="ar">↓</div><div class="st">자율신경 악순환 끊기</div></div>
    </div>
   </div>
-  <h3 class="sn-h">이런 증상이 있다면 <b>자율신경</b>을 살펴보세요</h3>
+  <h2 class="sn-h">이런 증상이 있다면 <b>자율신경</b>을 살펴보세요</h2>
   <div class="sn-sym">
-   <div class="sy"><span>01</span><h4>어지럼증 · 기립성저혈압</h4><p>앉았다 일어날 때 눈앞이 캄캄해진다면?</p></div>
-   <div class="sy"><span>02</span><h4>만성 두통</h4><p>두통약을 달고 산다면?</p></div>
-   <div class="sy"><span>03</span><h4>가슴 두근거림</h4><p>가만히 있어도 심장이 두근거린다면?</p></div>
-   <div class="sy"><span>04</span><h4>브레인포그</h4><p>뒷목 당기고 머리가 멍하다면?</p></div>
-   <div class="sy"><span>05</span><h4>안구건조증 · 이명</h4><p>눈이 뻑뻑하거나 눈 안쪽이 뻐근하다면? 귀가 먹먹하거나 귀에서 삐- 소리가 난다면?</p></div>
-   <div class="sy"><span>06</span><h4>목이물감 · 역류성식도염</h4><p>목에 이물감이 있으면서 만성 기침이 동반된다면?</p></div>
-   <div class="sy"><span>07</span><h4>수면장애 · 불면증</h4><p>깊은 잠에 못 들고, 자도 잔 것 같지 않다면?</p></div>
-   <div class="sy"><span>08</span><h4>식은땀 · 발한 이상</h4><p>긴장하면 식은땀부터 난다면?</p></div>
-   <div class="sy"><span>09</span><h4>만성 소화불량 · 복부 팽만</h4><p>위내시경은 정상인데 소화가 안 된다면?</p></div>
-   <div class="sy"><span>10</span><h4>만성 피로</h4><p>자고 일어나도 피로가 안 풀린다면?</p></div>
-   <div class="sy"><span>11</span><h4>수족 냉증</h4><p>손발이 유독 차갑고 시리다면?</p></div>
-   <div class="sy"><span>12</span><h4>과민성대장증후군</h4><p>대장내시경은 정상인데 배가 자주 아프다면?</p></div>
-   <div class="sy"><span>13</span><h4>생리통</h4><p>생리할 때 아랫배랑 허리, 골반이 다 아프다면?</p></div>
-   <div class="sy"><span>14</span><h4>우울 · 불안 · 짜증 · 호흡곤란</h4><p>이유 없이 짜증나고 우울하고 불안하면서 가슴이 답답하고 호흡이 곤란해진다면?</p></div>
+   <div class="sy"><span>01</span><h3>어지럼증 · 기립성저혈압</h3><p>앉았다 일어날 때 눈앞이 캄캄해진다면?</p></div>
+   <div class="sy"><span>02</span><h3>만성 두통</h3><p>두통약을 달고 산다면?</p></div>
+   <div class="sy"><span>03</span><h3>가슴 두근거림</h3><p>가만히 있어도 심장이 두근거린다면?</p></div>
+   <div class="sy"><span>04</span><h3>브레인포그</h3><p>뒷목 당기고 머리가 멍하다면?</p></div>
+   <div class="sy"><span>05</span><h3>안구건조증 · 이명</h3><p>눈이 뻑뻑하거나 눈 안쪽이 뻐근하다면? 귀가 먹먹하거나 귀에서 삐- 소리가 난다면?</p></div>
+   <div class="sy"><span>06</span><h3>목이물감 · 역류성식도염</h3><p>목에 이물감이 있으면서 만성 기침이 동반된다면?</p></div>
+   <div class="sy"><span>07</span><h3>수면장애 · 불면증</h3><p>깊은 잠에 못 들고, 자도 잔 것 같지 않다면?</p></div>
+   <div class="sy"><span>08</span><h3>식은땀 · 발한 이상</h3><p>긴장하면 식은땀부터 난다면?</p></div>
+   <div class="sy"><span>09</span><h3>만성 소화불량 · 복부 팽만</h3><p>위내시경은 정상인데 소화가 안 된다면?</p></div>
+   <div class="sy"><span>10</span><h3>만성 피로</h3><p>자고 일어나도 피로가 안 풀린다면?</p></div>
+   <div class="sy"><span>11</span><h3>수족 냉증</h3><p>손발이 유독 차갑고 시리다면?</p></div>
+   <div class="sy"><span>12</span><h3>과민성대장증후군</h3><p>대장내시경은 정상인데 배가 자주 아프다면?</p></div>
+   <div class="sy"><span>13</span><h3>생리통</h3><p>생리할 때 아랫배랑 허리, 골반이 다 아프다면?</p></div>
+   <div class="sy"><span>14</span><h3>우울 · 불안 · 짜증 · 호흡곤란</h3><p>이유 없이 짜증나고 우울하고 불안하면서 가슴이 답답하고 호흡이 곤란해진다면?</p></div>
   </div>
-  <h3 class="sn-h">원장님이 직접 설명하는 <b>스네피 치료</b></h3>
+  <h2 class="sn-h">원장님이 직접 설명하는 <b>스네피 치료</b></h2>
   <div class="sn-vids">
    <div class="vid" role="button" tabindex="0" data-id="mv7UUW_pIL0"><span class="th"><img src="https://i.ytimg.com/vi/mv7UUW_pIL0/hqdefault.jpg" alt="" loading="lazy"><i></i></span><span class="tt">내가 자는 동안에도 몸은 일하고 있다? 우리 몸의 균형을 잡는 자율신경계 이야기</span></div>
    <div class="vid" role="button" tabindex="0" data-id="vzN0K0zg-gA"><span class="th"><img src="https://i.ytimg.com/vi/vzN0K0zg-gA/hqdefault.jpg" alt="" loading="lazy"><i></i></span><span class="tt">원인 모를 만성 증상, 자율신경계 문제일까? 스네피(SNEPI) 치료의 모든 것</span></div>

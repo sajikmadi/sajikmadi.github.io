@@ -137,25 +137,26 @@ nav a:hover{color:var(--or)}
 .sn-txt b{color:var(--ink)}
 .sn-cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sn-cmp .col{background:#fff;border-radius:18px;padding:18px 16px;box-shadow:0 4px 14px rgba(0,0,0,.05);text-align:center}
-.sn-cmp h4{font-size:14px;color:#8A9096;margin-bottom:10px}
+.sn-cmp .lb{font-weight:700;font-size:14px;color:#8A9096;margin-bottom:10px}
 .sn-cmp .st{background:#F4F1EE;border-radius:12px;padding:10px 8px;font-size:14.5px;font-weight:700;color:var(--ink)}
 .sn-cmp .ar{color:#B9AFA4;font-size:16px;line-height:1.5}
 .sn-cmp .col.on{background:var(--gr)}
-.sn-cmp .col.on h4{color:#F6B98F}
+.sn-cmp .col.on .lb{color:#F6B98F}
 .sn-cmp .col.on .st{background:rgba(255,255,255,.12);color:#fff}
 .sn-cmp .col.on .ar{color:var(--or)}
 .sn-feat{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .sn-feat .ft{background:#fff;border:1px solid #F2DCCD;border-radius:18px;padding:20px 22px}
 .sn-feat .ic{width:40px;height:40px;border-radius:12px;background:var(--or-l);display:grid;place-items:center;margin-bottom:10px}
 .sn-feat .ic svg{width:22px;height:22px;fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sn-feat h4{font-size:17px;color:var(--gr);margin-bottom:4px}
+.sn-feat h3{font-size:17px;color:var(--gr);margin-bottom:4px}
 .sn-feat p{font-size:15px;color:var(--sub)}
 .sn-h{margin-top:56px;font-size:24px;font-weight:500;color:var(--ink)}
 .sn-h b{color:var(--gr);font-weight:800}
+h2.sn-h{line-height:1.65;letter-spacing:0}
 .sn-sym{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .sy{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
 .sy span{font-size:12.5px;font-weight:800;color:var(--or);letter-spacing:.05em}
-.sy h4{font-size:16px;color:var(--gr);margin:2px 0 4px}
+.sy h3{font-size:16px;color:var(--gr);margin:2px 0 4px}
 .sy p{font-size:14px;color:var(--sub);line-height:1.55}
 .sn-vids{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,320px));gap:16px}
 .vid{display:block;text-align:left;background:#fff;border:0;border-radius:16px;padding:8px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.05);font:inherit}
@@ -186,6 +187,7 @@ details .a p{margin:0 0 14px}
 .tsch td b{display:block;font-size:15px}
 .q3{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin-top:4px}.q3 img{width:100%;height:auto}
 @media(max-width:640px){.q3{grid-template-columns:1fr;max-width:420px}}
+.eswt{margin-top:20px}#treatments .note{margin-top:4px;font-size:14px;color:var(--sub)}#treatments .note a{color:var(--gr);font-weight:700;text-decoration:underline}
 .tsub{font-weight:700;color:var(--ink);font-size:17px;margin:20px 0 10px!important}
 .tc{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
 .tc li{background:#F4F5F2;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:15px}
@@ -341,7 +343,7 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
   .sn-h{margin-top:40px;font-size:20px}
   .sn-sym{grid-template-columns:1fr 1fr;gap:8px}
   .sy{padding:12px 13px}
-  .sy h4{font-size:14.5px}
+  .sy h3{font-size:14.5px}
   .sy p{font-size:12.5px}
   .sn-vids{grid-template-columns:1fr 1fr;gap:8px}
   .vid{padding:5px}
@@ -456,20 +458,20 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
   <span class="eyebrow">SYMPTOMS</span>
   <h2>이런 증상이 있다면 <b>자율신경</b>을 살펴보세요</h2>
   <div class="sn-sym">
-   <div class="sy"><span>01</span><h4>어지럼증 · 기립성저혈압</h4><p>앉았다 일어날 때 눈앞이 캄캄해진다면?</p></div>
-   <div class="sy"><span>02</span><h4>만성 두통</h4><p>두통약을 달고 산다면?</p></div>
-   <div class="sy"><span>03</span><h4>가슴 두근거림</h4><p>가만히 있어도 심장이 두근거린다면?</p></div>
-   <div class="sy"><span>04</span><h4>브레인포그</h4><p>뒷목 당기고 머리가 멍하다면?</p></div>
-   <div class="sy"><span>05</span><h4>안구건조증 · 이명</h4><p>눈이 뻑뻑하거나 눈 안쪽이 뻐근하다면? 귀가 먹먹하거나 귀에서 삐- 소리가 난다면?</p></div>
-   <div class="sy"><span>06</span><h4>목이물감 · 역류성식도염</h4><p>목에 이물감이 있으면서 만성 기침이 동반된다면?</p></div>
-   <div class="sy"><span>07</span><h4>수면장애 · 불면증</h4><p>깊은 잠에 못 들고, 자도 잔 것 같지 않다면?</p></div>
-   <div class="sy"><span>08</span><h4>식은땀 · 발한 이상</h4><p>긴장하면 식은땀부터 난다면?</p></div>
-   <div class="sy"><span>09</span><h4>만성 소화불량 · 복부 팽만</h4><p>위내시경은 정상인데 소화가 안 된다면?</p></div>
-   <div class="sy"><span>10</span><h4>만성 피로</h4><p>자고 일어나도 피로가 안 풀린다면?</p></div>
-   <div class="sy"><span>11</span><h4>수족 냉증</h4><p>손발이 유독 차갑고 시리다면?</p></div>
-   <div class="sy"><span>12</span><h4>과민성대장증후군</h4><p>대장내시경은 정상인데 배가 자주 아프다면?</p></div>
-   <div class="sy"><span>13</span><h4>생리통</h4><p>생리할 때 아랫배랑 허리, 골반이 다 아프다면?</p></div>
-   <div class="sy"><span>14</span><h4>우울 · 불안 · 짜증 · 호흡곤란</h4><p>이유 없이 짜증나고 우울하고 불안하면서 가슴이 답답하고 호흡이 곤란해진다면?</p></div>
+   <div class="sy"><span>01</span><h3>어지럼증 · 기립성저혈압</h3><p>앉았다 일어날 때 눈앞이 캄캄해진다면?</p></div>
+   <div class="sy"><span>02</span><h3>만성 두통</h3><p>두통약을 달고 산다면?</p></div>
+   <div class="sy"><span>03</span><h3>가슴 두근거림</h3><p>가만히 있어도 심장이 두근거린다면?</p></div>
+   <div class="sy"><span>04</span><h3>브레인포그</h3><p>뒷목 당기고 머리가 멍하다면?</p></div>
+   <div class="sy"><span>05</span><h3>안구건조증 · 이명</h3><p>눈이 뻑뻑하거나 눈 안쪽이 뻐근하다면? 귀가 먹먹하거나 귀에서 삐- 소리가 난다면?</p></div>
+   <div class="sy"><span>06</span><h3>목이물감 · 역류성식도염</h3><p>목에 이물감이 있으면서 만성 기침이 동반된다면?</p></div>
+   <div class="sy"><span>07</span><h3>수면장애 · 불면증</h3><p>깊은 잠에 못 들고, 자도 잔 것 같지 않다면?</p></div>
+   <div class="sy"><span>08</span><h3>식은땀 · 발한 이상</h3><p>긴장하면 식은땀부터 난다면?</p></div>
+   <div class="sy"><span>09</span><h3>만성 소화불량 · 복부 팽만</h3><p>위내시경은 정상인데 소화가 안 된다면?</p></div>
+   <div class="sy"><span>10</span><h3>만성 피로</h3><p>자고 일어나도 피로가 안 풀린다면?</p></div>
+   <div class="sy"><span>11</span><h3>수족 냉증</h3><p>손발이 유독 차갑고 시리다면?</p></div>
+   <div class="sy"><span>12</span><h3>과민성대장증후군</h3><p>대장내시경은 정상인데 배가 자주 아프다면?</p></div>
+   <div class="sy"><span>13</span><h3>생리통</h3><p>생리할 때 아랫배랑 허리, 골반이 다 아프다면?</p></div>
+   <div class="sy"><span>14</span><h3>우울 · 불안 · 짜증 · 호흡곤란</h3><p>이유 없이 짜증나고 우울하고 불안하면서 가슴이 답답하고 호흡이 곤란해진다면?</p></div>
   </div>
  </div>
 </section>
@@ -501,8 +503,8 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
    </div>
   </div>
   <div class="sn-cmp" style="margin-top:20px">
-   <div class="col"><h4>이럴 때 증상이 생겨요</h4><div class="st">척추 주변 근육 · 호흡근이 굳음</div><div class="ar">↓</div><div class="st">교감신경 과흥분</div><div class="ar">↓</div><div class="st">장기 혈류 저하 · 가슴 답답함</div></div>
-   <div class="col on"><h4>스네피 + 소따 치료</h4><div class="st">굳은 근육 직접 풀기</div><div class="ar">↓</div><div class="st">교감신경 안정</div><div class="ar">↓</div><div class="st">혈류 개선 · 장기 기능 회복</div></div>
+   <div class="col"><p class="lb">이럴 때 증상이 생겨요</p><div class="st">척추 주변 근육 · 호흡근이 굳음</div><div class="ar">↓</div><div class="st">교감신경 과흥분</div><div class="ar">↓</div><div class="st">장기 혈류 저하 · 가슴 답답함</div></div>
+   <div class="col on"><p class="lb">스네피 + 소따 치료</p><div class="st">굳은 근육 직접 풀기</div><div class="ar">↓</div><div class="st">교감신경 안정</div><div class="ar">↓</div><div class="st">혈류 개선 · 장기 기능 회복</div></div>
   </div>
  </div>
 </section>
