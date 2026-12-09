@@ -19,6 +19,8 @@ s = s.replace("{{LOGO}}", b64(here / "img/logo.png", "PNG", (420, 80), optimize=
 s = s.replace("{{MAP}}", b64(here / "img/map.jpg", "WEBP", (1100, 1100), quality=82))
 for i in range(1, 8):
     s = s.replace(f"{{{{WHO{i}}}}}", b64(here / f"img/who{i}.png", "WEBP", (160, 160), quality=85))
+for k in "AB":
+    s = s.replace(f"{{{{Q3{k}}}}}", b64(here / f"img/q3_{k.lower()}.png", "WEBP", (566, 632), quality=85))
 s = s.replace("{{SYMIMG}}", b64(here / "img/symptoms.png", "WEBP", (1300, 1500), quality=82))
 s = s.replace("{{FEED}}", (here / "feed.json").read_text(encoding="utf-8"))
 # 구조화 데이터(스키마): 치료방법 카드·자주 묻는 질문을 화면 글에서 그대로 뽑아 넣는다 — 화면을 고치면 스키마도 같이 바뀜
@@ -65,8 +67,10 @@ json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', a, r
 (out / "autonomic" / "index.html").write_text(a, encoding="utf-8")
 
 # llms.txt: AI가 그림 데이터 없이 글만 읽어가도록 두 페이지 본문을 마크다운 글로 옮긴다 (사람 화면은 그대로)
+NL = chr(10)
 def md(page):
     m = re.search(r"<main.*?</main>", page, re.S).group(0)
+    m = re.sub(r'<img[^>]*alt="([^"]{30,})"[^>]*>', lambda g: NL + "[그림 설명] " + g[1] + NL, m)  # 긴 설명이 있는 그림은 그 설명을 글로
     m = re.sub(r"<(script|style|svg|template)[^>]*>.*?</\1>|<img[^>]*>|<br[^>]*>", " ", m, flags=re.S)
     m = re.sub(r"<(small|em|span|i|b|div)\b", r" <\1", m)
     m = re.sub(r"</h4>", "\n", m).replace("</span>", " </span>")  # 붙어 있던 작은 글씨·번호 앞에 띄어쓰기

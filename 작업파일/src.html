@@ -191,6 +191,30 @@ summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:300;color
 details[open] summary::after{content:"–"}
 details .a{padding:0 0 24px 50px;color:var(--sub);font-size:16px}
 details .a b{color:var(--ink)}
+details .a p{margin:0 0 14px}
+.tp{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tp li{background:#F4F5F2;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;font-size:15px}
+.tp li>b{font-size:18px;color:var(--ink);margin-bottom:4px}
+.tsch{width:100%;border-collapse:separate;border-spacing:6px;margin:0 -6px 10px;font-size:14px;text-align:center}
+.tsch th{font-size:14px;color:var(--ink);padding:4px 0;border-bottom:2px solid var(--ink)}
+.tsch td{border:1.5px solid #D5D8D2;border-radius:12px;padding:10px 4px;line-height:1.4}
+.tsch td b{display:block;font-size:15px}
+.q3{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin-top:4px}.q3 img{width:100%;height:auto}
+@media(max-width:640px){.q3{grid-template-columns:1fr;max-width:420px}}
+.tsub{font-weight:700;color:var(--ink);font-size:17px;margin:20px 0 10px!important}
+.tc{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
+.tc li{background:#F4F5F2;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.tc li>b{font-size:17px;color:var(--ink)}
+.tc em{font-style:normal;display:inline-block;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:1px 9px;margin-right:8px}
+.thl{background:#E3EBDB;border-radius:999px;padding:10px 18px;text-align:center;font-weight:700;color:var(--ink)!important}
+.tse{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tse li{background:#F4F5F2;border-radius:12px;padding:12px 14px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.tse li b{font-size:15px;color:var(--ink)}
+.tse li:last-child{grid-column:span 2}
+.tbox{background:#E3EBDB;border-radius:16px;padding:18px 20px;font-size:15px;line-height:1.75}
+@media(max-width:640px){.tse{grid-template-columns:1fr 1fr}.tse li:last-child{grid-column:1/-1}}
+.tnote{color:#C0392B;font-size:14px;font-weight:600}
+@media(max-width:640px){.tp{grid-template-columns:1fr}.tsch{display:block;margin:0 0 10px}.tsch tbody{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tsch tr{display:contents}.tsch th{grid-column:1/-1;margin-top:6px}.tsch th:nth-child(1){order:1}.tsch td:nth-child(1){order:2}.tsch td:nth-child(2){order:3}.tsch th:nth-child(2){order:4}.tsch td:nth-child(3){order:5}.tsch td:nth-child(4){order:6}}
 
 /* price */
 .price{background:#fff}
@@ -574,10 +598,22 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
   <span class="eyebrow">FAQ</span>
   <h2>환자분들이<br><b>자주 묻는 질문</b></h2>
   <div class="faq-list">
-   <details open><summary><span class="q">Q1</span>근육신경회복주사는 어떤 주사인가요?</summary><div class="a">스테로이드 같은 약물 대신 <b>인체에 무해한 포도당(5% 미만)</b>을 사용하는 주사입니다. 통증의 원인이 되는 근육을 찾아 주사하고, 근육과 힘줄의 탄력을 회복시키며 예민해진 신경을 안정시키는 것을 목표로 합니다. 우리 몸 속 모든 근육이 치료 부위가 될 수 있습니다.</div></details>
-   <details><summary><span class="q">Q2</span>효과는 언제쯤 나타나나요?</summary><div class="a">통증이 생긴 기간과 상태에 따라 <b>개인차가 큽니다.</b> 1개월이 안 된 급성 통증은 비교적 적은 횟수로 좋아지는 경우가 많고, 오래된 만성 통증은 아파 온 시간만큼 치료 기간이 필요할 수 있어요. 보통 1개월 집중치료 후 2개월 유지치료를 권하며, 진찰 후 일정을 함께 정합니다.</div></details>
-   <details><summary><span class="q">Q3</span>다른 통증주사와 무엇이 다른가요?</summary><div class="a">가장 큰 차이는 <b>치료 부위</b>입니다. 아픈 자리만 보는 것이 아니라, 그 자리를 아프게 만든 <b>원인 근육과 신경</b>을 찾아 치료합니다. 그래서 진찰에 시간을 들여 통증이 시작된 곳을 먼저 확인합니다.</div></details>
-   <details><summary><span class="q">Q4</span>스테로이드는 사용하지 않나요?</summary><div class="a">스테로이드는 강력한 항염증제라 빠르게 통증을 줄이지만, 반복해서 쓰면 근육·힘줄·인대가 약해질 수 있습니다. 사직마디의원은 <b>스테로이드를 쓰지 않고</b> 통증의 원인을 치료해, 몸이 스스로 회복하는 힘을 돕는 방향으로 진료합니다.</div></details>
+   <details open><summary><span class="q">Q1</span>근육신경회복주사는 어떤 주사인가요?</summary><div class="a"><p>사직마디의원의 근육신경회복주사는 <b>스테로이드와 같은 화학적 물질에 의한 자극을 받지 않고도 스스로 치유될 수 있도록, 몸 속 통증의 원인이 되는 근육과 신경을 치료하여 통증을 완화시키는 주사</b>입니다.</p>
+    <ul class="tp"><li><b>주사 부위</b><span>우리 몸 속 모든 <b>근육</b>이 치료점이 됩니다.</span></li><li><b>치료 과정</b><span>① 통증의 원인이 되는 근육을 찾습니다.</span><span>② 스테로이드와 같은 화학적 물질에 의한 자극 없이, 인체에 무해한 포도당(5% 미만)을 주입합니다.</span><span>③ 근육과 힘줄의 탄력을 회복시키고, 흥분되어 있는 신경을 안정화합니다.</span></li></ul>
+    <p class="tsub">통증 원인에 따른 주사치료 효과</p>
+    <ul class="tc"><li><b>염증성 통증</b><span><em>원인</em>탄력을 잃은 근육이 원인이 되며, 해당 근육이 붙어 있는 뼈나 주변 조직과의 마찰에 의해 발생</span><span><em>증상</em>찌르는 듯한, 칼로 베는 듯한 통증</span><span><em>효과</em>원인이 되는 근육의 탄력 회복을 도와 재발을 줄이는 데 초점</span></li><li><b>허혈성 통증</b><span><em>원인</em>근육이 신경을 압박하여 신경이 손상을 입는 경우로, 해당 신경이 관할하는 근육이나 장기에 혈액이 원활하게 공급되지 않아 발생</span><span><em>증상</em>시림, 저림, 뻐근, 우리한 느낌의 통증</span><span><em>효과</em>신경 주변 근육을 치료해 신경의 기능 회복을 도움</span></li><li><b>신경 자체 통증</b><span><em>원인</em>신경 자체에 바이러스가 침투하여 신경이 직접적으로 손상을 입는 경우 (예: 대상포진)</span><span><em>효과</em>항바이러스 약을 복용하면서 손상된 신경 주변을 치료함으로 만성 통증으로 이어지지 않도록 돕고 통증 완화에 도움</span></li></ul></div></details>
+   <details><summary><span class="q">Q2</span>주사치료 효과는 언제 나타나나요?</summary><div class="a"><p>주사치료 효과는 <b>통증 경험에 따라 개인차가 크게 나타납니다.</b> 만성의 경우 <b>아파 온 시간만큼 치료 기간과 횟수도 늘어납니다.</b></p>
+    <ul class="tp"><li><b>급성</b><span>통증 발생 <b>1개월 미만</b>인 경우</span><span>비교적 적은 횟수(1~4회)로 좋아지는 경우가 많음</span><span>남은 통증은 시간이 지나며 자연스럽게 줄어드는 경우가 많음</span></li><li><b>만성</b><span>통증 발생 <b>1개월 이상</b>인 경우</span><span>집중치료·유지기간으로 나누어</span><span><b>3개월 동안 총 16회</b> 치료</span></li></ul>
+    <table class="tsch"><tr><th colspan="2">1개월 집중치료 기간 (필수)</th><th colspan="2">2개월 유지 기간 (권장)</th></tr><tr><td>1~2주<b>주 3회 (6회)</b></td><td>3~4주<b>주 2회 (4회)</b></td><td>5~8주<b>주 1회 (4회)</b></td><td>9~12주<b>격주 1회 (2회)</b></td></tr></table>
+    <p class="tnote">※ 통증은 원래 아팠던 상태로 돌아가려는 성질이 강하기 때문에, 치료 효율을 위해 1~3개월 기간 안에 치료를 끝내는 것을 권장합니다.</p></div></details>
+   <details><summary><span class="q">Q3</span>다른 통증주사와 무엇이 다른가요?</summary><div class="a"><p>가장 큰 차이점은 <b>치료 부위</b>와 <b>치료 목표</b>입니다. 아픈 자리만 보는 것이 아니라, 그 자리를 아프게 만든 <b>원인 근육과 신경</b>을 찾아 치료합니다. 그래서 진찰에 시간을 들여 통증이 시작된 곳을 먼저 확인합니다.</p>
+    <p class="q3"><img src="{{Q3A}}" alt="기존 통증주사와 근육신경회복주사 비교 그림. 기존 통증주사는 결과로 나타난 아픈 부위를 치료점으로 삼아 통증을 빠르게 줄이는 데 초점을 둡니다. 사직마디의 근육신경회복주사는 아프게 만든 부위(원인)를 찾아 치료점으로 삼아, 통증의 재발을 줄이는 데 초점을 둡니다." loading="lazy"><img src="{{Q3B}}" alt="" loading="lazy"></p></div></details>
+   <details><summary><span class="q">Q4</span>스테로이드를 꺼리는 이유가 있나요?</summary><div class="a"><p class="thl">통증의 원인을 치료해 재발을 줄이기 위함입니다.</p>
+    <p>스테로이드는 인류가 개발한 가장 강력한 항염증제입니다. 이를 남용·오용할 경우 매우 치명적인 부작용을 일으킬 수 있습니다.</p>
+    <p class="tsub">스테로이드 부작용</p>
+    <ul class="tse"><li><b>정신건강</b>우울증, 조울증, 공격성, 신경과민</li><li><b>피부</b>여드름, 탈모, 안면홍조, 얇아지는 피부</li><li><b>혈관계</b>고혈압, 심근기능 저하, 뇌졸중, 심근경색</li><li><b>근골격계</b>힘줄 파열 위험, 골다공증, 근육 약화</li><li><b>내분비계 및 비뇨생식계</b>당뇨병, 정자 수치 저하, 고환 위축, 성욕 저하, 여성형 유방증, 생리불순</li></ul>
+    <p class="tnote">※ 그래도 꼭 스테로이드를 써야 한다면 정해진 용량과 횟수를 엄수해야 합니다.</p>
+    <p class="tbox"><b>스테로이드 사용은 위에 언급된 부작용 외에도 근육, 힘줄, 인대 등을 약하게 만들어 회복을 더디게 합니다.</b> 스테로이드 사용이 많을수록 <b>우리 몸이 스스로 회복하는 힘은 약해지고, 통증이 재발할 경우 더 이상 스스로 회복할 수 없는 상태에 이르게 됩니다.</b><br><br>그렇기 때문에 <b>사직마디의원은 스테로이드를 사용하지 않고 통증을 일으키는 원인을 제거</b>하여 추가적인 염증반응이 일어나지 않게 하고, <b>우리 몸이 자연스럽게 치유되도록 돕습니다.</b> 그래야 <b>통증의 재발을 줄이고 몸이 스스로 회복하는 힘을 지킬 수 있습니다.</b></p></div></details>
    <details><summary><span class="q">Q5</span>예약 없이 방문해도 되나요?</summary><div class="a">방문하셔도 진료받으실 수 있지만, <b>예약 우선제</b>로 운영하고 있어 대기 시간이 길어질 수 있어요. 네이버 예약이나 전화(051-503-0203)로 미리 예약해 주시면 편하게 진료받으실 수 있습니다.</div></details>
   </div>
  </div>
