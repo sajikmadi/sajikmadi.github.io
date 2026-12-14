@@ -38,7 +38,7 @@
  "medicalSpecialty":"Musculoskeletal","isAcceptingNewPatients":true,
  "knowsAbout":["자율신경실조증","스네피(SNEPI) 주사치료","소따(SoDDA) 주사치료","비수술 통증치료","초음파유도 주사치료","화병","어지럼증","두통","거북목","목 디스크","허리 디스크","오십견"],
  "availableService":[{{SVC}}],
- "employee":{"@type":"Physician","name":"서정현","jobTitle":"대표원장"},
+ "employee":{"@type":"Physician","@id":"https://sajikmadi.com/#doctor","name":"서정현","jobTitle":"대표원장","description":"사직마디의원 대표원장. 비수술 통증·자율신경 주사치료를 진료합니다.","worksFor":{"@id":"https://sajikmadi.com/#clinic"},"sameAs":["https://www.youtube.com/channel/UC1x_DSHicJ_eYJ0CmsiFw2A","https://blog.naver.com/sajik_madi"]},
  "potentialAction":{"@type":"ReserveAction","target":"https://m.site.naver.com/1oOQB"},
  "sameAs":["https://blog.naver.com/sajik_madi","https://www.instagram.com/sajik_madi","https://www.youtube.com/channel/UC1x_DSHicJ_eYJ0CmsiFw2A","https://naver.me/FQVtRtd1"]},
 {"@type":"FAQPage","@id":"https://sajikmadi.com/#faq","mainEntity":[{{HOMEFAQ}}]}
@@ -757,7 +757,7 @@ function render(feed) {
     list.querySelectorAll('.yt-item').forEach(b => b.classList.toggle('on', b === btn));
   };
   list.innerHTML = feed.videos.map(v =>
-    `<button class="yt-item" data-id="${esc(v.id)}"><img src="${thumb(v.id)}" alt="" loading="lazy"><span>${esc(v.title)}</span></button>`).join('');
+    `<button class="yt-item" data-id="${esc(v.id)}"><img src="${thumb(v.id)}" alt="${esc(v.title)} 영상" loading="lazy"><span>${esc(v.title)}</span></button>`).join('');
   list.querySelectorAll('.yt-item').forEach(b => b.onclick = () => play(b.dataset.id, b));
   if (feed.videos[0]) play(feed.videos[0].id, list.firstElementChild);
 
@@ -770,7 +770,7 @@ function render(feed) {
   }
 
   document.getElementById('posts').innerHTML = feed.blog.slice(0, 3).map(p =>
-    `<a class="post" href="${esc(p.link)}" target="_blank" rel="noopener"><img class="th" src="${esc(p.image)}" referrerpolicy="no-referrer" alt="" loading="lazy"><div class="bd"><time>${esc(p.date)}</time><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div></a>`).join('');
+    `<a class="post" href="${esc(p.link)}" target="_blank" rel="noopener"><img class="th" src="${esc(p.image)}" referrerpolicy="no-referrer" alt="${esc(p.title)} 블로그 대표 사진" loading="lazy"><div class="bd"><time>${esc(p.date)}</time><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div></a>`).join('');
 }
 
 fetch('feed.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(render).catch(() => render(FEED_FALLBACK));

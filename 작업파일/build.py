@@ -27,9 +27,9 @@ s = s.replace("{{FEED}}", (here / "feed.json").read_text(encoding="utf-8"))
 import html as _h
 _f = json.loads((here / "feed.json").read_text(encoding="utf-8")); _e = lambda x: _h.escape(str(x))
 s = s.replace('<div class="yt-list" id="yt-list"></div>', '<div class="yt-list" id="yt-list">' + "".join(
-    f'<button class="yt-item" data-id="{_e(v["id"])}"><img src="https://i.ytimg.com/vi/{_e(v["id"])}/hqdefault.jpg" alt="" loading="lazy"><span>{_e(v["title"])}</span></button>' for v in _f["videos"]) + '</div>', 1)
+    f'<button class="yt-item" data-id="{_e(v["id"])}"><img src="https://i.ytimg.com/vi/{_e(v["id"])}/hqdefault.jpg" alt="{_e(v["title"])} 영상" loading="lazy"><span>{_e(v["title"])}</span></button>' for v in _f["videos"]) + '</div>', 1)
 s = s.replace('<div class="posts" id="posts"></div>', '<div class="posts" id="posts">' + "".join(
-    f'<a class="post" href="{_e(p["link"])}" target="_blank" rel="noopener"><img class="th" src="{_e(p["image"])}" referrerpolicy="no-referrer" alt="" loading="lazy"><div class="bd"><time>{_e(p["date"])}</time><h3>{_e(p["title"])}</h3><p>{_e(p["summary"])}</p></div></a>' for p in _f["blog"][:3]) + '</div>', 1)
+    f'<a class="post" href="{_e(p["link"])}" target="_blank" rel="noopener"><img class="th" src="{_e(p["image"])}" referrerpolicy="no-referrer" alt="{_e(p["title"])} 블로그 대표 사진" loading="lazy"><div class="bd"><time>{_e(p["date"])}</time><h3>{_e(p["title"])}</h3><p>{_e(p["summary"])}</p></div></a>' for p in _f["blog"][:3]) + '</div>', 1)
 assert s.count('class="yt-item"') >= len(_f["videos"])
 # 구조화 데이터(스키마): 치료방법 카드·자주 묻는 질문을 화면 글에서 그대로 뽑아 넣는다 — 화면을 고치면 스키마도 같이 바뀜
 import re, html as H
@@ -40,8 +40,23 @@ hfaq = re.findall(r'<summary><span class="q">Q\d+</span>(.*?)</summary><div clas
 s = s.replace("{{HOMEFAQ}}", ",".join(json.dumps({"@type": "Question", "name": txt(q), "acceptedAnswer": {"@type": "Answer", "text": txt(a)}}, ensure_ascii=False) for q, a in hfaq))
 assert len(svc) >= 7 and len(hfaq) >= 5, (len(svc), len(hfaq))
 json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S).group(1))  # 문법 확인
+# 영상 썸네일에 제목을 그림 설명으로 (원장님 설명 영상 칸)
+s = re.sub(r'(<img src="https://i\.ytimg\.com/vi/[\w-]+/hqdefault\.jpg") alt=""( loading="lazy"><i></i></span><span class="tt">)(.*?)</span>',
+           lambda g: f'{g[1]} alt="{H.escape(txt(g[3]))} 영상"{g[2]}{g[3]}</span>', s, flags=re.S)
+# 소제목 이름표: id 없는 h1~h3에 글자로 된 id를 붙인다 (AI·검색이 단락을 콕 집어 가리킬 수 있게) — 화면은 그대로
+def anchor(page):
+    used = set(re.findall(r'\bid="([^"]+)"', page))
+    def f(g):
+        if "id=" in g[2] or "${" in g[3]: return g[0]
+        base = re.sub(r"[^\w가-힣]+", "-", txt(re.sub(r"<br[^>]*>", " ", g[3]))).strip("-")[:40] or g[1]
+        i, k = base, 2
+        while i in used: i, k = f"{base}-{k}", k + 1
+        used.add(i)
+        return f'<{g[1]} id="{i}"{g[2]}>{g[3]}</{g[1]}>'
+    return re.sub(r"<(h[1-3])\b([^>]*)>(.*?)</\1>", f, page, flags=re.S)
 out = here.parent / "올릴파일"
 out.mkdir(exist_ok=True)
+s = anchor(s)
 (out / "index.html").write_text(s, encoding="utf-8")
 shutil.copy(here / "feed.json", out / "feed.json")
 for f in (here / "media").iterdir():  # 첫 화면 배경 영상처럼 따로 두는 파일
@@ -71,6 +86,7 @@ for k, v in {"{{CSS}}": cut("<style>", "</style>"), "{{HEADER}}": header, "{{FOO
              "{{MBAR}}": cut('<div class="mbar">', "</div>"), "{{INFO}}": cut('<section class="info"', "</section>"),
              "{{SYM}}": sym, "{{VIDS}}": vids, "{{FAQ}}": faq_html, "{{FAQLD}}": faq_ld}.items():
     a = a.replace(k, v)
+a = anchor(a.replace("{{TODAY}}", date.today().isoformat()))
 assert "{{" not in a, re.findall(r"\{\{\w+\}\}", a)
 json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', a, re.S).group(1))  # 구조화 데이터 문법 확인
 (out / "autonomic").mkdir(exist_ok=True)
@@ -80,7 +96,7 @@ json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', a, r
 NL = chr(10)
 def md(page):
     m = re.search(r"<main.*?</main>", page, re.S).group(0)
-    m = re.sub(r'<img[^>]*alt="([^"]{30,})"[^>]*>', lambda g: NL + "[그림 설명] " + g[1] + NL, m)  # 긴 설명이 있는 그림은 그 설명을 글로
+    m = re.sub(r'<img(?![^>]*(?:ytimg|pstatic))[^>]*alt="([^"]{30,})"[^>]*>', lambda g: NL + "[그림 설명] " + g[1] + NL, m)  # 긴 설명이 있는 그림은 그 설명을 글로
     m = re.sub(r"<(script|style|svg|template)[^>]*>.*?</\1>|<img[^>]*>|<br[^>]*>", " ", m, flags=re.S)
     m = re.sub(r"<(small|em|span|i|b|div)\b", r" <\1", m)
     m = re.sub(r"</h4>", "\n", m).replace("</span>", " </span>")  # 붙어 있던 작은 글씨·번호 앞에 띄어쓰기
