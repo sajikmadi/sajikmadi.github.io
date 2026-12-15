@@ -38,7 +38,10 @@
  "medicalSpecialty":"Musculoskeletal","isAcceptingNewPatients":true,
  "knowsAbout":["자율신경실조증","스네피(SNEPI) 주사치료","소따(SoDDA) 주사치료","비수술 통증치료","초음파유도 주사치료","화병","어지럼증","두통","거북목","목 디스크","허리 디스크","오십견"],
  "availableService":[{{SVC}}],
- "employee":{"@type":"Physician","@id":"https://sajikmadi.com/#doctor","name":"서정현","jobTitle":"대표원장","description":"사직마디의원 대표원장. 비수술 통증·자율신경 주사치료를 진료합니다.","worksFor":{"@id":"https://sajikmadi.com/#clinic"},"sameAs":["https://www.youtube.com/channel/UC1x_DSHicJ_eYJ0CmsiFw2A","https://blog.naver.com/sajik_madi"]},
+ "employee":{"@type":["Person","Physician"],"@id":"https://sajikmadi.com/#doctor","name":"서정현","jobTitle":"대표원장","description":"사직마디의원 대표원장. 응급의학과 전문의로 응급실에서 15년 넘게 환자를 진료했고, 지금은 비수술 통증·자율신경 주사치료를 진료합니다.",
+  "alumniOf":[{"@type":"HighSchool","name":"부산외국어고등학교"},{"@type":"CollegeOrUniversity","name":"인제대학교 의과대학"}],
+  "hasCredential":[{"@type":"EducationalOccupationalCredential","name":"응급의학과 전문의"},{"@type":"EducationalOccupationalCredential","name":"통사글로벌아카데미 마스터 코스 이수"}],
+  "memberOf":{"@type":"Organization","name":"통증기능분석학회"},"worksFor":{"@id":"https://sajikmadi.com/#clinic"},"sameAs":["https://www.youtube.com/channel/UC1x_DSHicJ_eYJ0CmsiFw2A","https://blog.naver.com/sajik_madi"]},
  "potentialAction":{"@type":"ReserveAction","target":"https://m.site.naver.com/1oOQB"},
  "sameAs":["https://blog.naver.com/sajik_madi","https://www.instagram.com/sajik_madi","https://www.youtube.com/channel/UC1x_DSHicJ_eYJ0CmsiFw2A","https://naver.me/FQVtRtd1"]},
 {"@type":"FAQPage","@id":"https://sajikmadi.com/#faq","mainEntity":[{{HOMEFAQ}}]}
@@ -111,6 +114,18 @@ nav a:hover{color:var(--or)}
 .pt i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--or);display:grid;place-items:center;font-style:normal;font-weight:800}
 .pt h3{font-size:18px;margin-bottom:4px}
 .pt p{font-size:15px;color:#C9D8CD}
+
+/* doctor */
+.dr .wrap{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center}
+.dr-ph{background:var(--gr-l);border-radius:28px;overflow:hidden;padding:28px 18px 0}
+.dr-ph img{display:block;width:100%}
+.dr-say{margin-top:20px;font-size:17px;line-height:1.8;color:var(--sub)}
+.dr-say p+p{margin-top:12px}
+.dr-say b{color:var(--ink)}
+.dr-cv{display:grid;grid-template-columns:1fr 1.25fr 1.1fr;gap:24px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.dr-cv h3{font-size:16px;color:var(--or);margin-bottom:8px}
+.dr-cv ul{list-style:none;margin:0;padding:0}
+.dr-cv li{font-size:15px;line-height:1.6;padding:3px 0;word-break:keep-all}
 
 /* who */
 .who-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -384,6 +399,10 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
   .hd-sns a{width:32px;height:32px}
   .hd-sns svg{width:25px;height:25px}
   .about .wrap{gap:32px}
+  .dr .wrap{grid-template-columns:1fr;gap:28px}
+  .dr-ph{max-width:260px;margin:0 auto}
+  .dr-say{font-size:16px}
+  .dr-cv{grid-template-columns:1fr;gap:18px}
   .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
   .mbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--gr);padding:6px 0}
   .mbar a.main{background:#03C75A;color:#fff;border-radius:12px}
@@ -455,6 +474,27 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
    <div class="pt"><i>02</i><div><h3>스테로이드 없는 비수술 치료</h3><p>포도당 기반 주사와 도수·체외충격파 치료로, 몸이 스스로 회복하는 힘을 돕습니다.</p></div></div>
    <div class="pt"><i>03</i><div><h3>머리부터 발끝까지</h3><p>근골격 통증은 물론, 두통·어지럼·소화불량 같은 자율신경 증상도 함께 살핍니다.</p></div></div>
    <div class="pt"><i>04</i><div><h3>예약 우선제</h3><p>한 분 한 분 충분히 진료할 수 있도록 예약 우선으로 운영합니다.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- DOCTOR -->
+<section class="dr" id="doctor">
+ <div class="wrap">
+  <div class="dr-ph"><img src="{{DOC}}" alt="사직마디의원 대표원장 서정현"></div>
+  <div>
+   <span class="eyebrow">DOCTOR</span>
+   <h2>사직마디의원 대표원장<br><b>서정현</b></h2>
+   <div class="dr-say">
+    <p>응급실에서 15년 넘게 수만 명의 환자를 만났습니다. 그곳에서 생명이 위급한 병뿐 아니라 <b>통증 그 자체로도 삶이 무너질 수 있다</b>는 것을 배웠습니다.</p>
+    <p>그래서 아픈 곳을 잠시 덮기보다 <b>“왜 아픈가”</b>를 먼저 묻습니다. 스테로이드 없이 포도당 주사로 원인이 되는 근육을 치료해, 몸이 제 기능을 되찾도록 돕습니다.</p>
+    <p>원인을 분명히 알고 치료하려는 노력을 저는 <b>정성</b>이라고 부릅니다. 가지고 계신 통증을 편하게 털어놓아 주세요. 정성을 다해 살피고, <b>당신의 편</b>이 되어드리겠습니다.</p>
+   </div>
+   <div class="dr-cv">
+    <div><h3>학력 · 자격</h3><ul><li>부산외국어고등학교 졸업</li><li>인제대학교 의과대학 졸업</li><li>응급의학과 전문의 (부산백병원)</li></ul></div>
+    <div><h3>경력</h3><ul><li>부산시 기장군 보건소 공중보건의</li><li>온종합병원 응급의료센터 진료과장</li><li>양산 웅상중앙병원 응급의료센터 진료과장</li><li>진주 사랑의원 진료원장</li><li>부산시의료원 응급의료센터 진료과장</li></ul></div>
+    <div><h3>학회 · 교육</h3><ul><li>통증기능분석학회 정회원</li><li>통사글로벌아카데미 마스터 코스 이수</li></ul></div>
+   </div>
   </div>
  </div>
 </section>
