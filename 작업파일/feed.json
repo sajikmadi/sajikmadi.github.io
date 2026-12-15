@@ -1,6 +1,10 @@
 {
  "videos": [
   {
+   "id": "FIxOJLe39Wo",
+   "title": "풀어도 다시 뭉치는 근육에 포도당 주사가 효과적인 이유 | 포도당 주사의 5가지 작용 원리"
+  },
+  {
    "id": "_zE4aEry43I",
    "title": "마음을 다스려도 안 낫는 자율신경실조 증상: 스네피(SNEPI)로 신경을, 소따(SoDDAI)로 호흡근을 풀어보세요"
   },
@@ -19,13 +23,16 @@
   {
    "id": "TXY8zKQEWEY",
    "title": "한숨이 잦아졌다면? 몸 '이곳'이 보내는 자율신경 이상 신호예요"
-  },
-  {
-   "id": "lpVztwc3vcY",
-   "title": "같은 어깨 통증인데 원인이 다르다? 염증성 vs 허혈성 구별하는 설명법"
   }
  ],
  "blog": [
+  {
+   "title": "어깨통증·등통증, 풀어도 다시 뭉치는 근육에 포도당 주사를 쓰는 이유",
+   "link": "https://blog.naver.com/sajik_madi/224516588510",
+   "date": "2026.12.15",
+   "summary": "안녕하세요. 부산 동래구 사직동 사직마디 원장 서정현입니다. 어깨통증, 등통증으로 오셔서 주사를 맞으시던 분이 이렇게 물으셨어요. \"원장님, 근육 주사에 왜 하필…",
+   "image": "https://blogthumb.pstatic.net/MjAyNjEyMTVfMTEy/MDAxNzk3MjY0NDQ2MDY0.RjSZrKJGeTXOFalhIbXnLQKNl9d_j9v8Hc-fxG2XlC8g.VTv1ZDVmZcaJVF3OMpZIHxonOxSkSwWj6NUA_zIWVd4g.JPEG/%BA%ED%B7%CE%B1%D7_%B4%EB%C7%A5%BB%E7%C1%F8.jpg?type=w2"
+  },
   {
    "title": "불면증 부르는 자기 전 가슴 답답함, 밤마다 심해지는 이유와 자율신경계 치료",
    "link": "https://blog.naver.com/sajik_madi/224514020977",
@@ -60,13 +67,6 @@
    "date": "2026.12.08",
    "summary": "회의 시작 전, 상사 이름이 휴대폰에 뜨는 순간. 오른쪽 가슴이 꽉 조이면서 숨이 얕아집니다. 심장 검사도, 폐 검사도 받았는데 모두 정상이라는 말을 들으셨나요?…",
    "image": "https://blogthumb.pstatic.net/MjAyNjEyMDZfMjM0/MDAxNzk2NTQxODMyNjAz.BzaTeaP3OCGTFNBEbQ6oDk5mefLTRdTR2pR8MTNEVpkg.sihyOze3fRCL77mYPgDcxYUjtscJho_3EYSqnOE3oOQg.JPEG/%BA%ED%B7%CE%B1%D7_%BB%E7%C1%F86_%BC%D2%B5%FB%BF%F8%B8%AE.jpg?type=w2"
-  },
-  {
-   "title": "부산 자율신경 병원 참은 감정은 어디로 갈까? 자율신경실조증 뒷목·어깨 뭉침 · 호흡근 긴장 | 스네피(SNEPI)·소따(SoDDA)주사치료 동래구 사직동 사직마디의원",
-   "link": "https://blog.naver.com/sajik_madi/224506530962",
-   "date": "2026.12.07",
-   "summary": "싫은 소리 한 번 안 하고, 서운해도 \"괜찮아\" 하고 넘기는 사람. 그런데 꼭 착하고 친절한 사람이 여기저기 아픈 곳이 많습니다. 뒷목과 어깨는 늘 뭉쳐 있고, …",
-   "image": "https://blogthumb.pstatic.net/MjAyNjEyMDZfMjI1/MDAxNzk2NTY2Nzk0OTIx.hEXdPWeRFFYQ58US8Me6exq3J0sxV-Lf4VUnZP1rWNQg.1Z_PLzw-ZkbyToN1QKRK8k0P5x6LMRcF3_blMij5N60g.JPEG/SoDDA_VFS2_%C2%F8%C7%D1%BB%E7%B6%F7%C0%CC%BF%D6%B4%F5%BE%C6%C7%C3%B1%EE_%BD%E6%B3%D7%C0%CF.jpg?type=w2"
   }
  ],
  "instagram": []
