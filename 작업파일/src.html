@@ -277,6 +277,34 @@ details .a p{margin:0 0 14px}
 .info{background:var(--bg)}
 .info-grid{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.nt{margin-top:36px;padding:22px 28px}
+.nt h3{margin-bottom:6px}
+.nt-list{list-style:none;margin:0;padding:0}
+.nt-list a{display:flex;gap:18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.nt-list li:last-child a{border-bottom:0}
+.nt-list a:hover span{color:var(--or)}
+.nt-list time{flex:none;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.nt-list span{font-size:16px;font-weight:600}
+.ntp{padding:130px 0 90px}
+.ntp h1{font-size:clamp(24px,3vw,34px);margin:10px 0 24px;line-height:1.35}
+.ntb{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ntb a{display:flex;gap:16px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.ntb a:hover .tt{color:var(--or)}
+.ntb .no{flex:none;width:34px;text-align:center;color:var(--sub);font-size:14px}
+.ntb .tt{flex:1;font-weight:600;font-size:16px}
+.ntb time{flex:none;color:var(--sub);font-size:14px}
+.ntd{color:var(--sub);font-size:14px;margin:-12px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ntn{display:flex;flex-direction:column;gap:8px;margin:30px 0 24px;padding-top:18px;border-top:1px solid var(--line)}
+.ntn a{color:var(--sub);text-decoration:none;font-size:14px}
+.ntn a:hover{color:var(--or)}
+.nt-body{padding:4px 0 10px;font-size:16px;line-height:1.75;color:var(--ink)}
+.nt-body p{margin:0 0 12px}
+.nt-body img{display:block;max-width:min(100%,560px);height:auto;border-radius:12px;margin:6px 0 14px}
+.nt-link{color:var(--or);font-weight:700;text-decoration:none}
+.nt-src{display:inline-block;font-size:13px;color:var(--sub)}
+.nt-more{display:inline-block;margin-top:8px;font-size:14px;color:var(--or);font-weight:700;text-decoration:none}
+.nt + .info-grid{margin-top:20px}
+@media (max-width:900px){.nt{padding:18px}.nt-list a{flex-direction:column;gap:2px}.nt-list span{font-size:15px}.ntp{padding:100px 0 110px}.ntb a{flex-wrap:wrap;gap:4px 12px}.ntb .no{display:none}.ntb time{width:100%}}
 .card h3{display:flex;align-items:center;gap:8px;font-size:19px;color:var(--gr);margin-bottom:16px}
 .card h3 svg{width:22px;height:22px;stroke:var(--or);fill:none;stroke-width:2}
 .hours{width:100%;border-collapse:collapse;font-size:16px}
@@ -744,6 +772,11 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
  <div class="wrap">
   <span class="eyebrow">INFORMATION</span>
   <h2>진료안내 · <b>오시는 길</b></h2>
+  <div class="card nt">
+   <h3><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>공지사항</h3>
+   <div class="nt-list" id="notice"></div>
+   <a class="nt-more" href="/notice/">공지 전체 보기 →</a>
+  </div>
   <div class="info-grid">
    <div class="card">
     <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>진료시간</h3>

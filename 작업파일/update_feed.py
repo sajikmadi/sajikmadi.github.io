@@ -82,6 +82,46 @@ def blog():
     return posts
 
 
+def notices():
+    """네이버 블로그 '병원 안내' 카테고리 글 = 홈페이지 공지사항"""
+    out = []
+    for it in ET.fromstring(get(f"https://rss.blog.naver.com/{BLOG_ID}.xml")).iter("item"):
+        if (it.findtext("category") or "").replace("\xa0", " ").strip() == "병원 안내":
+            link = it.findtext("link").split("?")[0]
+            out.append({"title": clean_title(it.findtext("title")), "link": link,
+                        "date": parsedate_to_datetime(it.findtext("pubDate")).strftime("%Y.%m.%d"), "body": notice_body(link)})
+            if len(out) == 3:
+                break
+    return out
+
+
+def notice_body(link):
+    """블로그 글 본문을 글·그림·링크 순서대로 뽑는다 (홈페이지 안에서 펼쳐 보이도록)"""
+    s = get(f"https://blog.naver.com/PostView.naver?blogId={BLOG_ID}&logNo={link.rsplit('/', 1)[1]}")
+    s = s[s.find("se-main-container"):]
+    s = s[:s.find("post_footer")] if "post_footer" in s else s
+    txt = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).replace("\u200b", "").strip()
+    body = []
+    for kind, part in re.findall(r'<div class="se-component se-(\w+)(.*?)(?=<div class="se-component se-|$)', s, re.S):
+        if kind == "text":
+            ps = [txt(p) for p in re.findall(r'<p class="se-text-paragraph[^"]*"[^>]*>(.*?)</p>', part, re.S)]
+            t = "\n".join(ps).strip()
+            t = re.sub(r"\n{3,}", "\n\n", t)
+            if t and not t.startswith("#"):
+                body.append({"t": "p", "v": "\n".join(l for l in t.split("\n") if not l.startswith("#")).strip()})
+        elif kind == "image":
+            m = re.search(r'data-lazy-src="([^"]+)"', part)
+            if m:
+                body.append({"t": "img", "v": html.unescape(m.group(1))})
+        elif kind == "oglink":
+            h = re.search(r'href="([^"]+)"', part); ti = re.search(r'se-oglink-title"?[^>]*>(.*?)</', part, re.S)
+            if h:
+                # 링크 카드 제목(남이 정한 긴 글) 대신 바로 위 한 줄(예: '네이버 예약')을 링크 글자로
+                label = body.pop()["v"] if body and body[-1]["t"] == "p" and "\n" not in body[-1]["v"] else (txt(ti.group(1)) if ti else h.group(1))
+                body.append({"t": "a", "v": label, "href": html.unescape(h.group(1))})
+    return [b for b in body if b["v"]]
+
+
 if __name__ == "__main__":
     # 인스타그램은 자동으로 가져올 수 없어(공식 연동 전까지) instagram.txt 에 적어 둔 게시물 주소를 쓴다
     ig = Path(__file__).with_name("instagram.txt")
@@ -93,8 +133,13 @@ if __name__ == "__main__":
     except Exception as e:
         print("blog 실패:", e)
         posts = []
-    data = {**youtube(), "blog": posts, "instagram": links[:N]}
-    for k in ("videos", "blog"):  # 가져오기에 실패한 항목은 지난 목록을 그대로 둔다
+    try:
+        nt = notices()
+    except Exception as e:
+        print("notice 실패:", e)
+        nt = []
+    data = {**youtube(), "blog": posts, "notice": nt, "instagram": links[:N]}
+    for k in ("videos", "blog", "notice"):  # 가져오기에 실패한 항목은 지난 목록을 그대로 둔다
         if not data[k]:
             data[k] = old.get(k, [])
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

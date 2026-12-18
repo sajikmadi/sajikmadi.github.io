@@ -31,6 +31,35 @@ s = s.replace('<div class="yt-list" id="yt-list"></div>', '<div class="yt-list" 
 s = s.replace('<div class="posts" id="posts"></div>', '<div class="posts" id="posts">' + "".join(
     f'<a class="post" href="{_e(p["link"])}" target="_blank" rel="noopener"><img class="th" src="{_e(p["image"])}" referrerpolicy="no-referrer" alt="{_e(p["title"])} 블로그 대표 사진" loading="lazy"><div class="bd"><time>{_e(p["date"])}</time><h3>{_e(p["title"])}</h3><p>{_e(p["summary"])}</p></div></a>' for p in _f["blog"][:3]) + '</div>', 1)
 assert s.count('class="yt-item"') >= len(_f["videos"])
+# 공지사항: 블로그 '병원 안내' 글 (update_feed.py가 feed.json notice에 넣음)
+import urllib.request
+(here.parent / "올릴파일" / "notice").mkdir(parents=True, exist_ok=True)
+def _nimg(url, name):  # 블로그 그림을 홈페이지에 한 번만 내려받아 둔다
+    f = here.parent / "올릴파일" / "notice" / f"{name}.webp"
+    if not f.exists():
+        try:
+            im = Image.open(here / url) if not url.startswith("http") else Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://blog.naver.com/"}), timeout=20).read()))
+            im = im.convert("RGB"); im.thumbnail((900, 2400)); im.save(f, "WEBP", quality=82)
+        except Exception as e:
+            print("공지 그림 실패:", e); return ""
+    return f"/notice/{f.name}"
+def _nbody(n):
+    out, k = [], 0
+    for x in n.get("body", []):
+        if x["t"] == "p":
+            out.append("<p>" + _e(x["v"]).replace("\n", "<br>") + "</p>")
+        elif x["t"] == "a":
+            out.append(f'<p><a class="nt-link" href="{_e(x["href"])}" target="_blank" rel="noopener">{_e(x["v"])} →</a></p>')
+        elif x["t"] == "img":
+            k += 1; src = _nimg(x["v"], _nid(n) + f"_{k}")
+            if src: out.append(f'<img src="{src}" alt="{_e(n["title"])} 안내 그림 {k}" loading="lazy">')
+    return "".join(out)
+_nid = lambda n: n.get("id") or n["link"].rsplit("/", 1)[1]
+# 홈페이지 전용 공지(notice_manual.json)를 블로그 공지와 합쳐 날짜순으로 — until 지나면 뺀다
+_man = [n for n in json.loads((here / "notice_manual.json").read_text(encoding="utf-8")) if n.get("until", "9999") >= date.today().isoformat()]
+_f["notice"] = sorted(_man + _f.get("notice", []), key=lambda n: n["date"], reverse=True)
+s = s.replace('<div class="nt-list" id="notice"></div>', '<ul class="nt-list" id="notice">' + "".join(
+    f'<li><a href="/notice/{_nid(n)}/"><time>{_e(n["date"])}</time><span>{_e(n["title"])}</span></a></li>' for n in _f.get("notice", [])[:3]) + '</ul>', 1)
 # 구조화 데이터(스키마): 치료방법 카드·자주 묻는 질문을 화면 글에서 그대로 뽑아 넣는다 — 화면을 고치면 스키마도 같이 바뀜
 import re, html as H
 txt = lambda x: H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x))).strip()
@@ -92,6 +121,42 @@ json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', a, r
 (out / "autonomic").mkdir(exist_ok=True)
 (out / "autonomic" / "index.html").write_text(a, encoding="utf-8")
 
+# 공지사항 페이지: /notice/ 목록 + /notice/글번호/ 글 하나씩 (블로그 '병원 안내' 글을 홈페이지 안에서 본다)
+def npage(title, canon, inner):
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{_e(title)} | 사직마디의원 공지사항</title>
+<meta name="description" content="부산 동래구 사직마디의원 공지사항 - {_e(title)}">
+<link rel="canonical" href="https://sajikmadi.com{canon}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+{cut("<style>", "</style>")}
+</head>
+<body>
+{header}
+<main class="ntp"><div class="wrap">
+<span class="eyebrow">NOTICE</span>
+{inner}
+</div></main>
+{cut("<footer>", "</footer>")}
+{cut('<div class="mbar">', "</div>")}
+</body>
+</html>"""
+_nts = _f.get("notice", [])
+(out / "notice").mkdir(exist_ok=True)
+rows = "".join(f'<li><a href="/notice/{_nid(n)}/"><span class="no">{len(_nts) - i}</span><span class="tt">{_e(n["title"])}</span><time>{_e(n["date"])}</time></a></li>' for i, n in enumerate(_nts))
+(out / "notice" / "index.html").write_text(npage("공지사항", "/notice/", f'<h1>공지사항</h1><ul class="ntb">{rows}</ul>'), encoding="utf-8")
+for i, n in enumerate(_nts):
+    prev_ = f'<a href="/notice/{_nid(_nts[i + 1])}/">이전 글: {_e(_nts[i + 1]["title"])}</a>' if i + 1 < len(_nts) else ""
+    next_ = f'<a href="/notice/{_nid(_nts[i - 1])}/">다음 글: {_e(_nts[i - 1]["title"])}</a>' if i else ""
+    inner = f'<h1>{_e(n["title"])}</h1><p class="ntd">{_e(n["date"])} · 사직마디의원</p><article class="nt-body">{_nbody(n)}</article><nav class="ntn">{next_}{prev_}</nav><a class="btn btn-gr ntl" href="/notice/">목록으로</a>'
+    (out / "notice" / _nid(n)).mkdir(exist_ok=True)
+    (out / "notice" / _nid(n) / "index.html").write_text(npage(n["title"], f"/notice/{_nid(n)}/", inner), encoding="utf-8")
+
 # llms.txt: AI가 그림 데이터 없이 글만 읽어가도록 두 페이지 본문을 마크다운 글로 옮긴다 (사람 화면은 그대로)
 NL = chr(10)
 def md(page):
@@ -146,6 +211,10 @@ llms = f"""# 사직마디의원 (부산 동래구 사직동)
   </url>
   <url>
     <loc>https://sajikmadi.com/autonomic/</loc>
+    <lastmod>{date.today().isoformat()}</lastmod>
+  </url>
+  <url>
+    <loc>https://sajikmadi.com/notice/</loc>
     <lastmod>{date.today().isoformat()}</lastmod>
   </url>
 </urlset>
