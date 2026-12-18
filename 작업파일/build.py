@@ -1,27 +1,32 @@
-"""src.html + 이미지 + feed.json → ../올릴파일/index.html (사진을 파일 안에 넣어 한 파일로 만든다)"""
-import base64, io, json, shutil
+"""src.html + 이미지 + feed.json → ../올릴파일/index.html (사진은 올릴파일/img/ 에 따로)"""
+import hashlib, io, json, shutil
 from datetime import date
 from pathlib import Path
 from PIL import Image
 
 here = Path(__file__).parent
-def b64(path, fmt, size, **kw):
+_imgs = here.parent / "올릴파일" / "img"
+_imgs.mkdir(parents=True, exist_ok=True)
+def b64(path, fmt, size, **kw):  # 그림을 /img/ 에 따로 된 파일로 저장하고 주소+크기를 돌려준다 (예전엔 페이지 안에 통째로 넣었음)
     im = Image.open(path)
     if fmt == "WEBP" and im.mode not in ("RGB", "RGBA"):
         im = im.convert("RGB")
     im.thumbnail(size)
-    b = io.BytesIO(); im.save(b, fmt, **kw)
-    return f"data:image/{fmt.lower()};base64," + base64.b64encode(b.getvalue()).decode()
+    f = _imgs / f"{Path(path).stem}.{fmt.lower()}"
+    b = io.BytesIO(); im.save(b, fmt, **kw); f.write_bytes(b.getvalue())
+    v = hashlib.md5(b.getvalue()).hexdigest()[:8]  # 그림이 바뀌면 주소도 바뀌어 옛 그림이 남지 않게
+    return f'/img/{f.name}?v={v}" width="{im.width}" height="{im.height}'
 
 s = (here / "src.html").read_text(encoding="utf-8")
 s = s.replace("{{DOC}}", b64(here / "img/doctor.png", "WEBP", (700, 1050), quality=88))
 s = s.replace("{{LOGO}}", b64(here / "img/logo.png", "PNG", (420, 80), optimize=True))
-s = s.replace("{{MAP}}", b64(here / "img/map.jpg", "WEBP", (1100, 1100), quality=82))
+s = s.replace('src="{{MAP}}"', 'loading="lazy" src="{{MAP}}"').replace("{{MAP}}", b64(here / "img/map.jpg", "WEBP", (1100, 1100), quality=82))
 for i in range(1, 8):
-    s = s.replace(f"{{{{WHO{i}}}}}", b64(here / f"img/who{i}.png", "WEBP", (160, 160), quality=85))
+    s = s.replace(f'src="{{{{WHO{i}}}}}"', f'loading="lazy" src="{{{{WHO{i}}}}}"').replace(f"{{{{WHO{i}}}}}", b64(here / f"img/who{i}.png", "WEBP", (160, 160), quality=85))
 for k in "AB":
-    s = s.replace(f"{{{{Q3{k}}}}}", b64(here / f"img/q3_{k.lower()}.png", "WEBP", (566, 632), quality=85))
-s = s.replace("{{SYMIMG}}", b64(here / "img/symptoms.png", "WEBP", (1300, 1500), quality=82))
+    s = s.replace(f'src="{{{{Q3{k}}}}}"', f'loading="lazy" src="{{{{Q3{k}}}}}"').replace(f"{{{{Q3{k}}}}}", b64(here / f"img/q3_{k.lower()}.png", "WEBP", (566, 632), quality=85))
+s = s.replace('src="{{SYMIMG}}"', 'loading="lazy" src="{{SYMIMG}}"').replace("{{SYMIMG}}", b64(here / "img/symptoms.png", "WEBP", (1300, 1500), quality=82))
+assert "data:image" not in s
 s = s.replace("{{FEED}}", (here / "feed.json").read_text(encoding="utf-8"))
 # 영상·블로그 목록을 글로 미리 넣어 둔다(검색엔진·AI는 스크립트를 안 돌릴 수 있음) — 화면에선 스크립트가 같은 모양으로 다시 그림
 import html as _h
@@ -62,7 +67,12 @@ s = s.replace('<div class="nt-list" id="notice"></div>', '<ul class="nt-list" id
     f'<li><a href="/notice/{_nid(n)}/"><time>{_e(n["date"])}</time><span>{_e(n["title"])}</span></a></li>' for n in _f.get("notice", [])[:3]) + '</ul>', 1)
 # 구조화 데이터(스키마): 치료방법 카드·자주 묻는 질문을 화면 글에서 그대로 뽑아 넣는다 — 화면을 고치면 스키마도 같이 바뀜
 import re, html as H
-txt = lambda x: H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x))).strip()
+def txt(x):  # 화면 글 → 스키마 글. 줄바꿈·칸·항목 이름 뒤가 붙지 않게 띄어 씀
+    x = re.sub(r"(<li[^>]*>\s*<b>[^<]*)</b>(?=\s*<span|[^<\s])", r"\1: </b>", x)
+    x = re.sub(r"(<(?:li|span)[^>]*>\s*<em>[^<]*)</em>", r"\1: </em>", x)  # <li><b>정신건강</b>우울증 → 정신건강: 우울증
+    x = re.sub(r"(<t[dh][^>]*>[^<]+)<b>", r"\1 <b>", x)  # <td>1~2주<b>주 3회 → 1~2주 주 3회
+    x = re.sub(r"<br[^>]*>|<(?:span|li|td|th|h\d|p|div|tr)\b|</(?:p|li|div|tr|td|th|h\d|ul|ol|table)>", lambda g: " " + g[0], x)
+    return H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x))).strip()
 svc = re.findall(r'<div class="tr">.*?<h3>(.*?)</h3></div><p>(.*?)</p>', s, re.S)
 s = s.replace("{{SVC}}", ",".join(json.dumps({"@type": "MedicalTherapy", "name": txt(n), "description": txt(d)}, ensure_ascii=False) for n, d in svc))
 hfaq = re.findall(r'<summary><span class="q">Q\d+</span>(.*?)</summary><div class="a">(.*?)</div></details>', s, re.S)
@@ -105,7 +115,7 @@ faq = [
  ("예약 없이 방문해도 되나요?", "예약 우선제로 운영하고 있어 네이버 예약이나 전화(051-503-0203)로 예약하시면 기다리지 않고 진료받으실 수 있습니다."),
 ]
 faq_html = "\n".join(f'   <details{" open" if i == 0 else ""}><summary><span class="q">Q{i+1}</span>{q}</summary><div class="a">{a}</div></details>' for i, (q, a) in enumerate(faq))
-faq_ld = ",".join(json.dumps({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(re.sub(r"<[^>]+>", " ", a).split())}}, ensure_ascii=False) for q, a in faq)
+faq_ld = ",".join(json.dumps({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}}, ensure_ascii=False) for q, a in faq)
 header = cut("<header>", "</header>").replace('href="#top"', 'href="/"')
 header = re.sub(r'<a href="#([\w-]+)">', r'<a href="/#\1">', header).replace('href="/#snepi"', 'href="/autonomic/"')
 sym = re.search(r'<div class="sn-sym">(.*?)\n  </div>', s, re.S).group(1).strip("\n")
@@ -122,15 +132,22 @@ json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', a, r
 (out / "autonomic" / "index.html").write_text(a, encoding="utf-8")
 
 # 공지사항 페이지: /notice/ 목록 + /notice/글번호/ 글 하나씩 (블로그 '병원 안내' 글을 홈페이지 안에서 본다)
-def npage(title, canon, inner):
+def npage(title, canon, inner, desc="부산 동래구 사직마디의원 공지사항 목록입니다. 휴진·진료시간 변경·주차 안내를 확인하세요.", img="/og.jpg"):
     return f"""<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{_e(title)} | 사직마디의원 공지사항</title>
-<meta name="description" content="부산 동래구 사직마디의원 공지사항 - {_e(title)}">
+<meta name="description" content="{_e(desc)}">
 <link rel="canonical" href="https://sajikmadi.com{canon}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="사직마디의원">
+<meta property="og:url" content="https://sajikmadi.com{canon}">
+<meta property="og:title" content="{_e(title)}">
+<meta property="og:description" content="{_e(desc)}">
+<meta property="og:image" content="https://sajikmadi.com{img}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -155,7 +172,10 @@ for i, n in enumerate(_nts):
     next_ = f'<a href="/notice/{_nid(_nts[i - 1])}/">다음 글: {_e(_nts[i - 1]["title"])}</a>' if i else ""
     inner = f'<h1>{_e(n["title"])}</h1><p class="ntd">{_e(n["date"])} · 사직마디의원</p><article class="nt-body">{_nbody(n)}</article><nav class="ntn">{next_}{prev_}</nav><a class="btn btn-gr ntl" href="/notice/">목록으로</a>'
     (out / "notice" / _nid(n)).mkdir(exist_ok=True)
-    (out / "notice" / _nid(n) / "index.html").write_text(npage(n["title"], f"/notice/{_nid(n)}/", inner), encoding="utf-8")
+    _txt = " ".join(" ".join(x["v"].split()) for x in n.get("body", []) if x["t"] == "p" and not x["v"].startswith("안녕하세요"))  # 공지마다 본문 첫머리로 설명문
+    _desc = (_txt[:110] + "…") if len(_txt) > 110 else (_txt or f"사직마디의원 공지사항 - {n['title']}")
+    _img = (re.findall(r'src="(/notice/[^"]+)"', inner) or ["/og.jpg"])[0]
+    (out / "notice" / _nid(n) / "index.html").write_text(npage(n["title"], f"/notice/{_nid(n)}/", inner, _desc, _img), encoding="utf-8")
 
 # llms.txt: AI가 그림 데이터 없이 글만 읽어가도록 두 페이지 본문을 마크다운 글로 옮긴다 (사람 화면은 그대로)
 NL = chr(10)
@@ -217,6 +237,10 @@ llms = f"""# 사직마디의원 (부산 동래구 사직동)
     <loc>https://sajikmadi.com/notice/</loc>
     <lastmod>{date.today().isoformat()}</lastmod>
   </url>
-</urlset>
+{"".join(f"""  <url>
+    <loc>https://sajikmadi.com/notice/{_nid(n)}/</loc>
+    <lastmod>{"-".join(n["date"].rstrip(".").split("."))}</lastmod>
+  </url>
+""" for n in _nts)}</urlset>
 """, encoding="utf-8")
 print("올릴파일/index.html", len(s) // 1024, "KB")
