@@ -68,7 +68,16 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,253,251,.94);backdro
 .hd{display:flex;align-items:center;justify-content:space-between;height:68px}
 .hd .logo img{height:30px;width:auto}
 nav{display:flex;gap:20px;font-size:14.5px;font-weight:600;color:#444;white-space:nowrap}
-@media (max-width:1200px){nav{gap:14px;font-size:14px}.hd-call span{display:none}.hd-call{padding:10px 12px}}
+nav{padding:0 22px}
+@media (max-width:1320px){nav{gap:13px;font-size:14px}.hd-call span{display:none}.hd-call{padding:10px 12px}}
+@media (max-width:1100px){
+  nav{display:none}
+  .m-btn{display:grid;place-items:center;width:42px;height:42px;border:0;background:none;color:var(--gr);padding:0;cursor:pointer}
+  .m-btn svg{width:28px;height:28px}
+  header.open nav{display:grid;gap:0;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.1);padding:6px 20px 12px;font-size:17px}
+  header.open nav a{padding:13px 4px;border-bottom:1px solid var(--line)}
+  header.open nav a:last-child{border:0}
+}
 nav a:hover{color:var(--or)}
 .hd-call{display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--gr);color:#fff;font-weight:700;font-size:15px;padding:10px 18px;border-radius:30px}
 .hd-call svg{width:16px;height:16px}
@@ -374,7 +383,8 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
 .sns a{border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:8px 16px;color:#fff;font-weight:600}
 
 /* mobile bottom bar */
-.mbar,.m-btn{display:none}
+.mbar{display:none}
+@media (min-width:1101px){.m-btn{display:none}}
 @media (max-width:900px){
   nav,.hd-call,.cta-b{display:none} /* 전화·예약은 아래 고정 메뉴에 있음 */
   .m-btn{display:grid;place-items:center;width:42px;height:42px;border:0;background:none;color:var(--gr);padding:0;cursor:pointer}
@@ -462,7 +472,7 @@ footer .f-logo{filter:brightness(0) invert(1);height:26px;width:auto;margin-bott
  <div class="wrap hd">
   <a class="logo" href="#top" aria-label="사직마디의원"><img src="{{LOGO}}" alt="사직마디의원"></a>
   <nav id="menu" onclick="this.closest('header').classList.remove('open');document.querySelector('.m-btn').setAttribute('aria-expanded',false)">
-   <a href="#about">병원소개</a><a href="#news">영상·블로그</a><a href="#for-you">통증치료</a><a href="#treatments">치료방법</a><a href="/autonomic/">자율신경치료</a><a href="#faq">자주 묻는 질문</a><a href="#info">진료안내·오시는길</a>
+   <a href="#about">병원소개</a><a href="#news">영상·블로그</a><a href="#for-you">통증치료</a><a href="#treatments">치료방법</a><a href="/autonomic/">자율신경치료</a><a href="#faq">자주 묻는 질문</a><a href="#info">진료안내·오시는길</a><a href="/notice/">공지사항</a>
   </nav>
   <div class="hd-r">
   <div class="hd-sns">
