@@ -1,6 +1,10 @@
 {
  "videos": [
   {
+   "id": "W6xolSARSxY",
+   "title": "왼쪽 등 통증, 날개뼈 안쪽을 아무리 눌러도 시원하지 않은 3가지 이유"
+  },
+  {
    "id": "O94DPaOzwEs",
    "title": "발뒤꿈치 통증, 족저근막이 원인일까? 잘 안 낫는 진짜 이유, 발바닥 근육 4개"
   },
@@ -19,13 +23,16 @@
   {
    "id": "0lb3hmR-zFc",
    "title": "왜 나만 예민할까? 예민한 성격이 아니라 예민해질 수밖에 없는 몸"
-  },
-  {
-   "id": "r0P8XFozh5s",
-   "title": "참은 화는 어디로 갈까? 가슴 답답·속 얹힘, 화병(火病)이 몸에 남기는 흔적 | 자율신경 이상 신호"
   }
  ],
  "blog": [
+  {
+   "title": "왼쪽 등 통증, 날개뼈 안쪽을 아무리 눌러도 시원하지 않은 3가지 이유",
+   "link": "https://blog.naver.com/sajik_madi/224533095576",
+   "date": "2026.12.28",
+   "summary": "“거기 말고, 조금만 더 안쪽으로.” “아니, 그쪽 말고 조금만 더 위로.” 혹시 가족에게 등을 좀 눌러 달라고 부탁하면서 이런 말을 해 보신 적 있으신가요? 분…",
+   "image": "https://blogthumb.pstatic.net/MjAyNjEyMjhfMTY0/MDAxNzk4MzgzODc4NjYx.hMFejyzR-oh_yGNwHhSgWC-oYQUZIeag9z4ajMt3yAIg.HW6GqVyEQSereeLwGyt4Owoj8ZEq9PxeFuPl-WU5glgg.PNG/%BF%DE%C2%CA%B5%EE%C5%EB%C1%F5_%B4%EB%C7%A5%BB%E7%C1%F8_1%BE%C8.png?type=w2"
+  },
   {
    "title": "사직동 뒷목통증, 목이 뻣뻣한데 왜 뒷머리까지 아플까",
    "link": "https://blog.naver.com/sajik_madi/224521348835",
@@ -60,13 +67,6 @@
    "date": "2026.12.15",
    "summary": "안녕하세요. 부산 동래구 사직동 사직마디 원장 서정현입니다. 어깨통증, 등통증으로 오셔서 주사를 맞으시던 분이 이렇게 물으셨어요. \"원장님, 근육 주사에 왜 하필…",
    "image": "https://blogthumb.pstatic.net/MjAyNjEyMTVfMTEy/MDAxNzk3MjY0NDQ2MDY0.RjSZrKJGeTXOFalhIbXnLQKNl9d_j9v8Hc-fxG2XlC8g.VTv1ZDVmZcaJVF3OMpZIHxonOxSkSwWj6NUA_zIWVd4g.JPEG/%BA%ED%B7%CE%B1%D7_%B4%EB%C7%A5%BB%E7%C1%F8.jpg?type=w2"
-  },
-  {
-   "title": "불면증 부르는 자기 전 가슴 답답함, 밤마다 심해지는 이유와 자율신경계 치료",
-   "link": "https://blog.naver.com/sajik_madi/224514020977",
-   "date": "2026.12.14",
-   "summary": "안녕하세요. 부산 동래구 사직동 사직마디 원장 서정현입니다. 낮에는 괜찮다가 불을 끄고 누우면 가슴이 묵직하게 눌린다면, 몸의 긴장 스위치가 밤까지 꺼지지 않았다…",
-   "image": "https://blogthumb.pstatic.net/MjAyNjEyMTNfNjgg/MDAxNzk3MDkxNDY3MjA3.Ztz43EuFrSwtqXK09RhQwVJRUqv3l8XKYVqQtp_uW8wg.NBYJCDhvisyQRI4Y-E0BD17c2J8_6ydJJUjOr2vZJ0Ag.JPEG/%BA%ED%B7%CE%B1%D7_%B4%EB%C7%A5%BB%E7%C1%F8_%B9%E3%BF%A1%B8%B8%B4%E4%B4%E4.jpg?type=w2"
   }
  ],
  "notice": [
